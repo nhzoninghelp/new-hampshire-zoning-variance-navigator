@@ -76,7 +76,8 @@ recording is and asks you to paste its address into the chat.
 ## Use it in Claude
 
 The plugin is a set of skills plus a hosted connector, so it works in Claude chat, Cowork and
-Claude Code with nothing to set up. Add it from the Claude plugin directory, or in Claude Code:
+Claude Code with nothing to set up. Add it from the Claude directory
+(https://claude.ai/directory/new-hampshire-zoning-variance-navigator), or in Claude Code:
 
 ```
 /plugin install new-hampshire-zoning-variance-navigator --marketplace nhzoninghelp/new-hampshire-zoning-variance-navigator
