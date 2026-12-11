@@ -11,7 +11,7 @@ Standard library only. Configuration by environment:
   NHZBA_MAX_WAITING         requests allowed to wait for their turn (default 8; more get 503)
 
 POST /mcp takes one JSON-RPC message or a batch; every call in a batch counts toward the limit.
-GET /healthz answers "ok". Logs hold the time, method, tool name, status and duration only:
+GET /healthz answers "ok"; GET /favicon.ico and /icon.png give the connector's icon. Logs hold the time, method, tool name, status and duration only:
 never arguments, results or client addresses.
 """
 
@@ -38,6 +38,8 @@ PER_HOUR = int(os.environ.get("NHZBA_RATE_HOUR", "300"))
 GLOBAL_PER_MINUTE = int(os.environ.get("NHZBA_RATE_GLOBAL_MINUTE", "120"))
 MAX_WAITING = int(os.environ.get("NHZBA_MAX_WAITING", "8"))
 ALLOWED_ORIGINS = {"https://claude.ai", "https://claude.com"}
+ICON_PATHS = ("/favicon.ico", "/icon.png")
+ICON = (Path(__file__).resolve().parent / "static" / "icon.png").read_bytes()
 
 _TOOL_NAMES = {t["name"] for t in nhzba_server.TOOLS}
 _work = threading.Lock()  # one tool call at a time: the cache and the politeness delays are shared
@@ -112,11 +114,11 @@ class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args):  # the default log has client addresses and paths
         pass
 
-    def _send(self, status, body=b"", ctype="application/json", extra=None):
+    def _send(self, status, body=b"", ctype="application/json", extra=None, cache="no-store"):
         self.send_response(status)
         self.send_header("Content-Type", ctype)
         self.send_header("Content-Length", str(len(body)))
-        self.send_header("Cache-Control", "no-store")
+        self.send_header("Cache-Control", cache)
         self.send_header("X-Content-Type-Options", "nosniff")
         for k, v in (extra or {}).items():
             self.send_header(k, v)
@@ -142,6 +144,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, b"ok", "text/plain")
         if not self._host_ok():
             return self._send(403, b'{"error":"unknown host"}')
+        if self.path in ICON_PATHS:
+            return self._send(200, ICON, "image/png", cache="public, max-age=86400")
         if SITE_URL and self.path in ("/", "/mcp") and self._is_browser():
             return self._send(302, b"", "text/plain", extra={"Location": SITE_URL})
         if self.path == "/mcp":

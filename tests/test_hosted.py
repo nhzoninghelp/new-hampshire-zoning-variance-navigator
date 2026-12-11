@@ -87,6 +87,16 @@ class Hosted(unittest.TestCase):
         self.assertEqual(self.get("/other", page), (404, None))
         self.assertEqual(self.get("/mcp", page, host="other.example.com"), (403, None))
 
+    def test_m_icon(self):
+        for path in ("/favicon.ico", "/icon.png"):
+            req = urllib.request.Request(self.url[:-4] + path, headers={"Host": "zoning-mcp.example.com"})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                self.assertEqual((r.status, r.headers["Content-Type"]), (200, "image/png"))
+                self.assertIn("max-age", r.headers["Cache-Control"])
+                self.assertTrue(r.read().startswith(b"\x89PNG"))
+        self.assertEqual(self.get("/favicon.ico", "image/*", host="other.example.com"), (403, None))
+        self.assertEqual(self.get("/icon.svg", "image/*"), (404, None))
+
     def test_b_no_local_files_or_other_sites(self):
         for url in ("file:///etc/hostname", "/etc/hostname", "https://other.example.com/a.pdf"):
             st, text = self.tool("get_document_text", {"url": url})

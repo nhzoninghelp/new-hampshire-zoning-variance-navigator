@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Hosted connector: serves its icon at /favicon.ico and /icon.png, so Claude can show it next to
+  the connector.
+
 ## 0.2.2
 
 Fixes from a full recheck of the code, the skills, the website and the hosted service.
