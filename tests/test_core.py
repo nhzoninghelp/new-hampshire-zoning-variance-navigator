@@ -96,6 +96,21 @@ class Deadlines(unittest.TestCase):
         self.assertNotIn("records_due", deadlines.compute("2031-03-04", "hab"))
         self.assertNotIn("records_due", deadlines.compute("2031-03-04", "admin_appeal"))
 
+    def test_records_due_skips_national_holidays(self):
+        # Juneteenth 2031 is a Thursday: vote Thu Jun 12 -> Fri Jun 20, not Thu Jun 19
+        self.assertEqual(deadlines.compute("2031-06-12", "rehearing")["records_due"]["date"], "2031-06-20")
+        # July 4, 2026 is a Saturday, observed federally on Fri Jul 3: vote Fri Jun 26 -> Mon Jul 6
+        self.assertEqual(deadlines.compute("2026-06-26", "rehearing")["records_due"]["date"], "2026-07-06")
+        # New Year's Day 2028 is a Saturday, observed Fri Dec 31, 2027
+        self.assertIn(deadlines.date(2027, 12, 31), deadlines.national_holidays(2027))
+        self.assertIn("amended", deadlines.compute("2031-03-04", "rehearing")["records_due"]["if_late"])
+        self.assertNotIn("amended", deadlines.compute("2031-03-04", "superior_court")["records_due"]["if_late"])
+
+    def test_vote_date_must_be_a_full_date(self):
+        for bad in ("2031", "March 4", ""):
+            with self.assertRaisesRegex(ValueError, "YYYY-MM-DD"):
+                deadlines.compute(bad, "rehearing")
+
     def test_quotes_carry_statute_and_confirm(self):
         for kind in deadlines.RULES:
             r = deadlines.compute("2031-01-10", kind)
@@ -104,6 +119,30 @@ class Deadlines(unittest.TestCase):
 
 
 class CaseParsing(unittest.TestCase):
+    def test_a_motion_without_a_written_result_stops_at_the_next_case_heading(self):
+        h7 = "Case #07-2031: Parcel 31-B-8\nLocation - 14 Quarry Brook Road\nVariance from Section 5.3.\n"
+        h8 = "Case #08-2031: Parcel 12-C-40\nLocation - 3 Wrenfield Pond Rd\nSpecial exception, Section 6.2.\n"
+        text = (h7 + "Mr. Example made a motion to continue Case #07-2031 to April 1, 2031. Seconded by "
+                "Ms. Sample. All in favor.\n" + h8 + "Discussion followed. Motion to deny Case #08-2031: "
+                "Ms. Sample. Second: Mr. Example. Vote: 4-1.\n")
+        r7 = cases.parse_minutes_for("07-2031", [(1, text)])
+        self.assertEqual((r7["decision"], r7["vote"]), ("continued", None))
+        r8 = cases.parse_minutes_for("08-2031", [(1, text)])
+        self.assertNotEqual((r8 or {}).get("decision"), "continued")
+        # a case number that only starts a wrapped line of the motion is not a heading
+        text = (h7 + "A motion was made by Mr. Example to continue Case #07-2031, Case #08-2031 and\n"
+                "Case #09-2031 to a date certain of June 8, 2031. Seconded by Ms. Sample. Vote 5-0. Motion passes.\n")
+        r = cases.parse_minutes_for("07-2031", [(1, text)])
+        self.assertEqual((r["decision"], r["vote"]), ("continued", "5-0"))
+
+    def test_street_matching_ignores_what_follows_the_street(self):
+        for a in ("14 Quarry Brook Road, Unit B", "14 Quarry Brook Road Apt B", "14 Quarry Brook Rd., Tax Map 4, Lot 7",
+                  "Oak Road and Quarry Brook Road", "Map 12, Lot 3 (Quarry Brook Road)", "12 Quarrybrook Rd"):
+            self.assertTrue(cases.same_street(a, "Quarry Brook Road"), a)
+        self.assertFalse(cases.same_street("Quarry Brook Drive", "Quarry Brook Road"))
+        self.assertFalse(cases.same_street("12 Route 101", "Route 28"))
+        self.assertTrue(cases.same_street("445 Rte 101", "NH Route 101"))
+
     def test_agenda(self):
         cs = cases.parse_agenda([(1, AGENDA)])
         self.assertEqual([c["case_no"] for c in cs], ["07-2031", "08-2031"])

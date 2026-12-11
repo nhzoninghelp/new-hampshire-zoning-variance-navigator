@@ -99,3 +99,25 @@ test('the MIME message has no header injection and a base64 body', () => {
   assert.doesNotMatch(headers, /injected/);
   assert.match(headers, /Content-Transfer-Encoding: base64/);
 });
+
+test('a long message in any language is accepted; a huge body without a length header is not', async () => {
+  const a = setup();
+  const r = await handle(post(fields({ message: 'é'.repeat(MAX_MESSAGE) })), a.e, a.deps);
+  assert.equal(r.headers.get('location'), `https://${HOST}/contact-sent`);
+  assert.equal(a.sent.length, 1);
+  const b = setup();
+  const body = new URLSearchParams({ topic: 'question', message: 'x'.repeat(200_000), 'cf-turnstile-response': 'tok' }).toString();
+  const big = new Request(URL_OK, { method: 'POST', body, headers: { 'content-type': 'application/x-www-form-urlencoded' } });
+  const r2 = await handle(big, b.e, b.deps);
+  assert.equal(r2.headers.get('location'), `https://${HOST}/contact-error`);
+  assert.equal(b.calls.length, 0);
+});
+
+test('reply addresses with control or non-ASCII characters are refused', async () => {
+  for (const reply of ['a\u0000b@example.org', 'é@example.org', 'a@b', 'a..b@example.org']) {
+    const { e, deps, sent } = setup();
+    const r = await handle(post(fields({ reply })), e, deps);
+    assert.equal(r.headers.get('location'), `https://${HOST}/contact-error`, JSON.stringify(reply));
+    assert.equal(sent.length, 0);
+  }
+});

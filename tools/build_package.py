@@ -40,6 +40,7 @@ SECTIONS = [
     ("Records", ["records/*.md"], False),
     ("Neighborhood", ["data/neighborhood*.md"], False),
     ("PriorCases", ["data/prior-cases*.md"], False),
+    ("Abutters", ["data/abutters*.md"], False),
     ("Analysis", ["analysis/*.md"], False),
     ("Engineer", ["engineer/*.md"], False),
     ("Hearing", ["hearing/*.md"], True),

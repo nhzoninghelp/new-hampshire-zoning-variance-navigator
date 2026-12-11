@@ -38,7 +38,7 @@ blanks for anything you don't have.
 3. **Written decision and minutes.** After a vote: ask for the written decision and the minutes
    (or the draft minutes) for the meeting date and case. Quote RSA 676:3, II and RSA 91-A:2, II
    with `get_nh_statute`: both are due within 5 business days (RSA 676:3, II counts from the
-vote, RSA 91-A:2, II from the meeting; for a vote they are the same day). Get the due date
+   vote, RSA 91-A:2, II from the meeting; for a vote they are the same day). Get the due date
    from `deadline` (its records date). Record in `case` the date each was received or first
    seen, with its source; if they were late, the motion for rehearing can be amended (RSA 677:2).
    The rehearing deadline itself does not move.
@@ -51,8 +51,8 @@ vote, RSA 91-A:2, II from the meeting; for a vote they are the same day). Get th
    boards' comments, and correspondence received. Ask for electronic copies where they exist.
    Note the law: records available at once are to be provided then; otherwise, within 5
    business days the office must make them available, deny the request in writing with the
-   specific exemption, or say how long it will take with a cost estimate (RSA 91-A:4, IV(b)
-   and (c)); inspection is free, copies may cost
+   specific exemption, or say how long it will take with a cost estimate (RSA 91-A:4, IV(a)
+   to (c)); inspection is free, copies may cost
    the actual cost (IV(d)). Quote with `get_nh_statute`. Count the 5 business days from the
    day the office receives the request, skipping weekends and the holidays in RSA 288:1
    (`get_nh_statute` "288:1"), and put that date in `checklist`.

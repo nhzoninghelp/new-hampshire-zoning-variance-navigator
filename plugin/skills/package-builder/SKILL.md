@@ -23,11 +23,13 @@ other file is Markdown.
 
 - `case`: the facts, as `{"facts": {"<id>": {"value", "unit", "source", "verified"}}, "mode", "town", ...}`
 - `checklist`: open items, every [CONFIRM], filing steps, deadline, fees, where and how to file
-- `main/`: Mode A `review` (and `criteria`); Mode B `motion`
+- `main/`: Mode A `criteria`; Mode B `motion`. A neighbor's case has no main document: its
+  review is `analysis/application-review` and its letter is in `letters/`
 - `analysis/`: `relief-needed`, `plan-findings`, `board-profile`, `hearing-review`,
-  `application-review` (a neighbor's review)
+  `criteria-selfcheck`, `application-review` (a neighbor's review)
 - `sources/sources`: authorities, each with id, title, url, pages_relied_on, used_in, checked (date)
-- `records/`: word-for-word extracts from town records, one file per document
+- `records/`: word-for-word extracts from town records, one file per document, and
+  `property-history` (the list of them for the lot)
 - `data/`: `neighborhood`, `prior-cases`, `abutters`
 - `letters/`: drafts for neighbors and for the land use office, and `mailing-labels` (Word)
 - `exhibits/exhibits`: a list of `{"letter": "A", "file": "inputs/<file>", "title", "description", "include": true}`
@@ -83,7 +85,7 @@ paraphrase.
 ## Export
 
 Make the files in `exports/`, with the version number in the name: the main document as Word
-and PDF, then Sources, Records, Prior cases, Neighborhood, Analysis, Engineer, Letters (Word
+and PDF, then Sources, Records, Prior cases, Neighborhood, Abutters, Analysis, Engineer, Letters (Word
 and PDF) and Hearing (Word and PDF). Citation tags print as short references; side notes print
 in a shaded box marked "Note, not part of the filing"; `{{fact:id}}` prints the value.
 

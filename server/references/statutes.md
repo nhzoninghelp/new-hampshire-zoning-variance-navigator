@@ -340,14 +340,14 @@ Notice to shared ownership: "For purposes of receipt of notification by a munici
 land use board hearing, in the case of an abutting property being under a condominium or other
 collective form of ownership, the term abutter means the officers of the collective or
 association, as defined in RSA 356-B:3, XXIII." For a manufactured housing park, "the term
-"abutter" includes the manufactured housing park owner and the tenants who own manufactured
+'abutter' includes the manufactured housing park owner and the tenants who own manufactured
 housing which adjoins or is directly across the street or stream from the land under
 consideration by the local land use board."
 
 ## RSA 21:53 Verified Mail
 URL: https://gc.nh.gov/rsa/html/I/21/21-53.htm  (checked 2026-12-11)
 Source: "2019, 242:2, eff. Oct. 10, 2019."
-Quote: "The term "verified mail" means any method of mailing that is offered by the United States
+Quote: "The term 'verified mail' means any method of mailing that is offered by the United States
 Postal Service or any other carrier, and which provides evidence of mailing."
 (RSA 676:7, I(a) requires notice of a ZBA hearing to the appellant, abutters and restriction
 holders by verified mail.)

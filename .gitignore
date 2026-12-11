@@ -28,3 +28,4 @@ dist/
 # Secrets for hosting (never committed)
 tunnel.env
 *.env
+.deployed-commit

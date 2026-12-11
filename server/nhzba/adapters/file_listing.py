@@ -38,6 +38,13 @@ def _parse_date(s):
     return None
 
 
+def heading_dates(page_html, heading=None):
+    """The meeting dates (ISO) a listing page shows, whether or not their links are recognised."""
+    found = (_parse_date(htmlmod.unescape(m.group(1)).strip())
+             for m in re.compile(heading or DEFAULT_HEADING).finditer(page_html))
+    return [d.isoformat() for d in found if d]
+
+
 def parse_page(page_html, base_url, kinds, heading=None):
     """Return [(meeting_date ISO, kind, url, label)] from one listing page."""
     hre = re.compile(heading or DEFAULT_HEADING)
@@ -74,8 +81,11 @@ def list_year(entry, year, refresh=False):
         for n in range(int(m.get("max_pages", 20))):
             url = m["url"] if n == 0 else m["url"] + m.get("pager", "?page={n}").format(n=n)
             body, _, final = fetch.get(url, expect="html")
-            rows = parse_page(body.decode("utf-8", "replace"), final, m["kinds"], m.get("date_heading"))
-            if not rows:
+            page = body.decode("utf-8", "replace")
+            rows = parse_page(page, final, m["kinds"], m.get("date_heading"))
+            # A page of meetings with no file of a known kind (cancelled, packet only) is not the end.
+            shown = heading_dates(page, m.get("date_heading"))
+            if not rows and not shown:
                 if n == 0:
                     raise SiteChanged(f"The {entry['name']} meeting list did not look as expected. Check "
                                       f"registry entry {town}.meetings (url, date_heading, kinds; last "
@@ -84,7 +94,7 @@ def list_year(entry, year, refresh=False):
             for d, kind, u, label in rows:
                 cache.execute("INSERT OR IGNORE INTO meetings(town, meeting_date, kind, url, label, listed_at) "
                               "VALUES(?,?,?,?,?,?)", (town, d, kind, u, label, cache.now_iso()))
-            dates = [r[0] for r in rows] + [x for x in (oldest_seen, newest_seen) if x]
+            dates = [r[0] for r in rows] + shown + [x for x in (oldest_seen, newest_seen) if x]
             oldest_seen, newest_seen = min(dates), max(dates)
             if oldest_seen < f"{year}-01-01":
                 ended = False

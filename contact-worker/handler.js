@@ -15,7 +15,7 @@ export const HOST = 'nhzoninghelp.com';
 export const SENDER = 'contact-form@nhzoninghelp.com';
 export const SENT_PAGE = '/contact-sent';
 export const ERROR_PAGE = '/contact-error';
-export const MAX_BODY_BYTES = 20_000;
+export const MAX_BODY_BYTES = 64_000;
 export const MAX_MESSAGE = 5000;
 
 export const TOPICS = {
@@ -25,7 +25,9 @@ export const TOPICS = {
   other: 'Message',
 };
 
-const EMAIL_RE = /^[^\s@<>"(),;:\\[\]]+@[^\s@<>"(),;:\\[\]]+\.[^\s@<>"(),;:\\[\]]+$/;
+// Printable ASCII only, without the characters that have a meaning in a mail header.
+const EMAIL_RE =
+  /^[!#-'*+\-/-9=?A-Z^-~]+(\.[!#-'*+\-/-9=?A-Z^-~]+)*@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$/;
 
 /** Validates the submitted fields. Returns the form, 'bot' for the hidden trap, or 'invalid'. */
 export function parseForm(form) {
@@ -111,7 +113,10 @@ export async function handle(request, env, deps) {
 
   let form;
   try {
-    form = await request.formData();
+    // The Content-Length header can be missing or wrong: measure the body itself.
+    const body = await request.arrayBuffer();
+    if (body.byteLength > MAX_BODY_BYTES) return redirect(ERROR_PAGE);
+    form = await new Response(body, { headers: { 'content-type': type } }).formData();
   } catch {
     return redirect(ERROR_PAGE);
   }

@@ -1,5 +1,33 @@
 # Changelog
 
+## 0.2.2
+
+Fixes from a full recheck of the code, the skills, the website and the hosted service.
+
+- Quote check: statute quotes that contain quotation marks of their own are found again
+  (a fault introduced in 0.2.1); a list with a malformed entry, or a quote with no words, gives
+  a clear error.
+- Deadlines: the date the minutes are due now also skips national holidays that New Hampshire
+  does not list (Juneteenth, and federal holidays observed on a Friday or Monday); a vote date
+  that is not a full date gets a clear message; the note about amending a motion appears only
+  where it applies.
+- Property cards: an address that the assessor's look-up completes to a different street number
+  ("1 Main St" to "10 Main St") is no longer returned as the answer.
+- Case search: a motion whose result is not written no longer takes the next case's vote;
+  streets match with a unit, a map and lot or a second street after them, and numbered routes
+  are told apart; reading many meetings' minutes asks first; last year's meeting list is read
+  again until March; a list page with no recognised files no longer ends the list early.
+- Hosted service: a spent request budget no longer blocks a minutes file for an hour; small
+  input errors give plain messages.
+- Skills: the package folder list, the neighbor path, the Housing Appeals Board's limit to
+  housing cases, the good-cause exception for grounds on appeal, and the order of steps after
+  a decision.
+- Website: the copy button for the Claude Code command copies one line; the contact form
+  accepts long messages in any language and recovers after the Back button; the questions on
+  the page match the page's structured data.
+- Update job: a build that failed is tried again the next night; a commit that fails the
+  signature check no longer stops the records refresh.
+
 ## 0.2.1
 
 Fixes from a worked test of the new skills on invented cases.

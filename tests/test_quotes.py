@@ -53,6 +53,9 @@ class Quotes(unittest.TestCase):
         self.assertIsNone(r["found"])
         with self.assertRaises(ValueError):
             service.check_quotes([])
+        r = service.check_quotes(["words", {"url": statutes.find("677:2")["urls"][0], "quote": "... "},
+                                  {"url": 5, "quote": "a b c d"}])
+        self.assertEqual([x["found"] for x in r["results"]], [None, None, None])
 
     def test_statute_quote(self):
         url = statutes.find("677:2")["urls"][0]
@@ -68,6 +71,23 @@ class Quotes(unittest.TestCase):
             {"url": url, "quote": "set forth fully every ground upon which it is claimed"}])
         self.assertEqual([r["found"] for r in res["results"]], [False, True])
 
+    def test_statute_quote_with_inner_quotation_marks(self):
+        for sec, q in (("21:53", 'The term "verified mail" means any method of mailing'),
+                       ("672:3", 'the term “abutter” includes the manufactured housing park owner'),
+                       ("672:3", '"Abutter" means any person whose property is located in New Hampshire'),
+                       ("672:3", "'Abutter' means any person whose property")):
+            url = statutes.find(sec)["urls"][0]
+            self.assertTrue(service.check_quotes([{"url": url, "quote": q}])["results"][0]["found"], q)
+
+    def test_reference_has_no_nested_double_quotes(self):
+        for s in statutes.sections():
+            parts = s["text"].split('"')
+            self.assertEqual(len(parts) % 2, 1, s["section"])
+            for i in range(2, len(parts) - 1, 2):   # text between two quotes
+                gap = parts[i]
+                self.assertFalse(gap.strip() and "\n" not in gap and len(gap.split()) <= 2
+                                 and gap == gap.strip() , (s["section"], gap))
+
 
 class ScannedPages(unittest.TestCase):
     def test_warning_when_pages_have_no_text(self):
@@ -77,6 +97,20 @@ class ScannedPages(unittest.TestCase):
         self.assertTrue(r["pages"][2]["needs_image_read"])
         self.assertNotIn("warning", service._doc_payload(doc, PAGES, {1, 2}))
         self.assertIn("All pages", service._doc_payload(doc, PAGES, {3})["warning"])
+
+
+class PropertyCard(unittest.TestCase):
+    def test_a_different_street_number_is_not_returned_as_the_answer(self):
+        from nhzba.adapters import vision
+        keep = vision.lookup
+        vision.lookup = lambda cfg, address=None, map_lot=None: [
+            {"pid": "7", "value": "10 OAK RD", "source": "Address", "mblu": "1/ 2/"}]
+        try:
+            r = service.get_property_card("Bedford", address="1 Oak Rd")
+        finally:
+            vision.lookup = keep
+        self.assertIs(r["found"], False)
+        self.assertEqual(r["choose_one"][0]["value"], "10 OAK RD")
 
 
 class Statutes(unittest.TestCase):
@@ -93,6 +127,11 @@ class Statutes(unittest.TestCase):
         self.assertTrue(r["results"][0]["found"] if "results" in r else r[0]["found"])
         with self.assertRaises(LookupError):
             service.get_nh_statute("123:4")
+        self.assertEqual(service.get_nh_statute("288")["section"], "RSA 288:1 and 288:2")
+        with self.assertRaisesRegex(LookupError, "one section of chapter 674"):
+            service.get_nh_statute("674")
+        with self.assertRaises(LookupError):
+            service.get_nh_statute("677:5")
 
     def test_every_section_has_address_and_date(self):
         for s in statutes.sections():

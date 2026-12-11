@@ -54,10 +54,14 @@ def _suffix(s):
 
 
 def same_street(a, b):
-    """Same street name; a different street type (Road vs Drive) is a different street."""
-    ca, cb = street_core(a), street_core(b)
-    sa, sb = _suffix(a), _suffix(b)
-    return bool(ca) and ca == cb and (sa is None or sb is None or sa == sb)
+    """Same street name; a different street type (Road vs Drive) is a different street. An
+    address naming two streets ("Oak Road and Elm Street") matches either."""
+    def one(x, y):
+        cx, cy = street_core(x), street_core(y)
+        sx, sy = _suffix(x), _suffix(y)
+        return bool(cx) and cx == cy and (sx is None or sy is None or sx == sy)
+    split = re.compile(r"\s+(?:and|&)\s+", re.I)
+    return any(one(x, y) for x in split.split(a or "") for y in split.split(b or ""))
 
 
 def norm_street(address):
@@ -65,12 +69,26 @@ def norm_street(address):
     address is only a map/lot number with the street in brackets, the bracketed street is used."""
     raw = (address or "").lower()
     outside = re.sub(r"\(.*?\)", " ", raw)
-    if not re.search(r"[a-z]{3,}", outside):
+    if not re.search(r"[a-z]{3,}", re.sub(r"\b(?:map|lot|lots|parcel|tax)\b", " ", outside)):
         inner = re.findall(r"\((.*?)\)", raw)
         outside = " ".join(inner) if inner else outside
     a = outside
+    # What follows the street is not part of its name: ", Unit B", "Apt 2", ", Tax Map 4, Lot 7", "Rear".
+    head = re.split(r",|\b(?:unit|apt|apartment|suite|ste|rear|tax\s+map)\b", a, maxsplit=1)[0]
+    if re.search(r"[a-z]{3,}", re.sub(r"\b(?:map|lot|parcel)\b", " ", head)):
+        a = head
     a = re.sub(r"[^a-z0-9 ]", " ", a)
-    words = [w for w in a.split() if not re.fullmatch(r"\d+[a-z]?|unit|lot|apt|map", w)]
+    words = []
+    for w in a.split():
+        # the number is the name of a numbered route ("Route 101"); other numbers are dropped
+        if w in ("rte", "rt"):
+            w = "route"
+        if w == "route" and words and words[-1] in ("nh", "us", "state"):
+            words.pop()  # "NH Route 28" is "Route 28"
+        if re.fullmatch(r"\d+[a-z]?", w) and words and words[-1] in ("route", "hwy", "highway"):
+            words.append(w)
+        elif not re.fullmatch(r"\d+[a-z]?|unit|lot|apt|map", w):
+            words.append(w)
     if words and words[-1] in STREET_SUFFIX:
         words[-1] = STREET_SUFFIX[words[-1]]
     return " ".join(words)
@@ -230,6 +248,49 @@ MOTION_RE = re.compile(_MOTION_START +
                        r"|(?:" + _MEMBER + r"\s+(?:In\s+favou?r|Opposed|Against)\b\s*){3,}"
                        r"(?![\s\S]{0,200}?\bVote\s*:?\s*\d))",  # a tally written after the roll call wins
                        re.I | re.S)
+class _Motion:
+    """A motion's text and place, like a regex match."""
+    def __init__(self, start, text):
+        self._s, self._t = start, text
+
+    def start(self):
+        return self._s
+
+    def end(self):
+        return self._s + len(self._t)
+
+    def group(self, _=0):
+        return self._t
+
+
+def _motions(full, heads):
+    """Motions in the minutes. A motion whose result is not written ("All in favor.") must not run
+    on through the next case's heading and take that case's vote: it ends at the heading."""
+    pos = 0
+    while True:
+        m = MOTION_RE.search(full, pos)
+        if not m:
+            return
+        cut = None
+        for h, hn, hy in heads:
+            if m.start() < h < m.end():
+                before = {(int(a), b) for a, b in _CASE_REF_RE.findall(full[m.start():h])}
+                # A case number that only starts a wrapped line of the motion itself ("... and\n
+                # Case #17-2031 to a date certain") is not a heading: a heading follows a finished
+                # sentence.
+                if full[:h].rstrip()[-1:] not in ".!?:":
+                    continue
+                if (before and (hn, hy) not in before) or (not before and h - m.start() > 200):
+                    cut = h
+                    break
+        if cut is None:
+            yield m
+            pos = m.end()
+        else:
+            yield _Motion(m.start(), full[m.start():cut])
+            pos = cut
+
+
 # A roll call ("Ms. Garon In favor Mr. Conte In favor Mr. Guild Opposed ...") when no tally is written.
 _ROLL_RE = re.compile(_MEMBER + r"\s+(In\s+favou?r|Opposed|Against)\b", re.I)
 
@@ -541,8 +602,9 @@ def parse_minutes_for(case_no, pages):
 
     found = []
     prev_end = 0  # end of the motion before this one
-    named_any = {(int(a), b) for x in MOTION_RE.finditer(full) for a, b in _CASE_REF_RE.findall(x.group(0))}
-    for m in MOTION_RE.finditer(full):
+    motions = list(_motions(full, heads))
+    named_any = {(int(a), b) for x in motions for a, b in _CASE_REF_RE.findall(x.group(0))}
+    for m in motions:
         mt = m.group(0)
         low = mt.lower()
         prev_end, m_prev_end = m.end(), prev_end

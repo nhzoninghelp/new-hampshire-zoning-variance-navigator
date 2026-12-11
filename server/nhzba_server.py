@@ -62,7 +62,7 @@ def check_args(schema, args):
         if "minimum" in p and v < p["minimum"] or "maximum" in p and v > p["maximum"]:
             return (f"{k} must be between {p['minimum']} and {p['maximum']}." if "maximum" in p and "minimum" in p
                     else f"{k} must be at least {p['minimum']}." if "minimum" in p else f"{k} must be at most {p['maximum']}.")
-        if p.get("pattern") and not re.match(p["pattern"], v):
+        if p.get("pattern") and not re.fullmatch(p["pattern"], v):
             return f"{k} must be a date as YYYY-MM-DD (or a year alone), not {v!r}." if p is DATE else f"{k} is malformed."
         if p is DATE and len(v) == 10:
             try:
@@ -147,8 +147,9 @@ TOOLS = [
     tool("get_nh_statute", "Get a New Hampshire statute",
          "Returns the words of a New Hampshire statute the navigator relies on (RSA 674:33 variances "
          "and hardship, 674:33-a equitable waiver, 674:19, 676:3 decisions, 676:5 appeals, 676:7 "
-         "notice, 677:2 to 677:6 rehearing and appeal, 679 Housing Appeals Board, 21:35 counting time, "
-         "672:3 abutters, 288 holidays), quoted from the NH General Court's official site with the "
+         "notice, 677:2, 677:3, 677:4 and 677:6 rehearing and appeal, 679 Housing Appeals Board, 21:35 "
+         "counting time, 21:53 verified mail, 672:3 abutters, 91-A:2 and 91-A:4 minutes and public "
+         "records, 288:1 holidays), quoted from the NH General Court's official site with the "
          "address and the date checked. Without a section it lists the sections held.",
          {"section": {"type": "string", "description": "e.g. \"677:2\" or \"RSA 674:33\"."}}),
     tool("search_zba_cases", "Search ZBA cases",
@@ -283,6 +284,8 @@ def result_content(name, res):
 
 def handle(msg):
     method, mid, params = msg.get("method"), msg.get("id"), msg.get("params") or {}
+    if not isinstance(params, dict):
+        raise InvalidParams("params must be an object")
     if method == "initialize":
         asked = params.get("protocolVersion")
         return {"protocolVersion": asked if asked in PROTOCOL_VERSIONS else PROTOCOL_VERSIONS[0],

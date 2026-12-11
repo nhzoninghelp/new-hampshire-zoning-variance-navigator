@@ -20,8 +20,8 @@ For the applicant, ask one question: **has the Board already voted?**
 - **Mode A, before the first hearing:** the goal is a filing the Board can grant: correct
   numbers, every section addressed, neighborhood facts, support letters, a plan for the hearing.
 - **Mode B, after a decision:** the goal is a motion for rehearing (RSA 677:2) and, if that is
-  denied, the choice between the superior court (RSA 677:4) and the Housing Appeals Board
-  (RSA 679). Quote the rules with `get_nh_statute`; do not paraphrase deadlines.
+  denied, the choice between the superior court (RSA 677:4) and, for housing cases, the
+  Housing Appeals Board (RSA 679). Quote the rules with `get_nh_statute`; do not paraphrase deadlines.
 
 ## 2. What the user has
 
@@ -69,11 +69,11 @@ Put a pre-filing list in `checklist`, each line with the town's own wording and 
 `case` with `mode`, `town`, `case_no`, `address`, `map_lot`, `district`, and facts such as
 `vote_date`, `hearing_date`, `deadline_*` (each with `source` and `verified`); `checklist`
 (deadline first, then documents to get, then the next skills to run); empty `main/`, `analysis/`,
-`records/`, `data/`, `engineer/`, `letters/`, `exhibits/exhibits` (`[]`), `sources/sources`.
+`records/`, `data/`, `engineer/`, `letters/`, `hearing/`, `inputs/`, `exports/`, `exhibits/exhibits` (`[]`), `sources/sources`.
 
 ## 5. Next steps to suggest
 
-- Both modes: go through variance-pitfalls, the twelve problems that most often sink a request.
+- Modes A and B: go through variance-pitfalls, the twelve problems that most often sink a request.
 - Mode A: ordinance-check, abutter-notice, plan-review, property-history, precedent-research,
   neighborhood-data, then criteria-builder, neighbor-outreach and hearing-prep;
   town-correspondence for the submission and any questions to the office.

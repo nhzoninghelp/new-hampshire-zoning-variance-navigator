@@ -91,10 +91,11 @@ the date received. When the minutes or written decision came late, note the date
 
 Explain, quoting the statutes (`get_nh_statute`):
 - **Superior court** (RSA 677:4): petition within 30 days of the vote denying rehearing; the
-  burden is on the appellant (RSA 677:6); only grounds in the motion for rehearing can be
-  raised. Prepare for the attorney a one-page outline: the decision, the grounds from the motion,
+  burden is on the appellant (RSA 677:6); grounds not in the motion for rehearing cannot be
+  raised unless the court allows them for good cause (RSA 677:3, I). Prepare for the attorney a one-page outline: the decision, the grounds from the motion,
   the record citations, and the deadline. Filing fee `[CONFIRM]` with the court.
-- **Housing Appeals Board** (RSA 679:6, 679:7): appeal within 30 days; choosing it gives up
+- **Housing Appeals Board** (RSA 679:6, 679:7): only for decisions on housing or housing
+  development (RSA 679:5, I), so `[CONFIRM]` that the case qualifies; appeal within 30 days; choosing it gives up
   the superior court; filing fee $250 (RSA 679:13) `[CONFIRM]` on the board's own site; decided
   on the certified record.
 - **A new, different application** (smaller or relocated), avoiding the same request.

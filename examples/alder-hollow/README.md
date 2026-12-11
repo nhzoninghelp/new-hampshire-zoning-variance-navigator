@@ -4,7 +4,7 @@ Everything in this example is invented: the town of Alder Hollow, NH, 14 Quarry 
 Wrenfield Pond, the owners, Example Engineering LLC, the Board members, every case number and
 every date (all in 2031 or earlier invented years). It does not describe any real case.
 
-A homeowner asks to replace a roofed front porch with a two-story addition. The filing has ten
+A homeowner asks to replace a roofed front porch with a two-story addition. The filing has ten of the
 problems that commonly sink residential variance requests (see
 `plugin/skills/variance-pitfalls/SKILL.md`); the Board denies the variance 4-1 and later denies
 rehearing 3-2.
@@ -26,5 +26,5 @@ python3 tests/worked_example.py /tmp/alder/fx /tmp/alder/out     # Mode A and Mo
 <venv>/bin/python tools/build_package.py /tmp/alder/out/mode-b --note "Mode B"
 ```
 
-`tests/test_package.py` runs the same steps and checks that all ten problems are reported and
+`tests/test_package.py` runs the same steps and checks that all ten planted problems are reported and
 that a broken citation stops the export.

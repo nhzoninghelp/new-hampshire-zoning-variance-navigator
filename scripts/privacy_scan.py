@@ -175,15 +175,15 @@ def main():
             except subprocess.CalledProcessError:
                 commits = []
             for c in commits:
-                meta = git("show", "-s", "--format=%an%n%ae%n%cn%n%ce%n%ad%n%B", "--date=iso", c)
-                an, ae, cn, ce, ad = meta.splitlines()[:5]
+                meta = git("show", "-s", "--format=%an%n%ae%n%cn%n%ce%n%ad%n%cd%n%B", "--date=iso", c)
+                an, ae, cn, ce, ad, cd = meta.splitlines()[:6]
                 if an != ALLOWED_NAME or cn != ALLOWED_NAME:
                     findings.append(f"commit {c[:10]}: author/committer name is not the public name")
                 if not ALLOWED_EMAIL_RE.match(ae) or not ALLOWED_EMAIL_RE.match(ce):
                     findings.append(f"commit {c[:10]}: author/committer e-mail is not the no-reply address")
-                if not ad.endswith("+0000"):
+                if not ad.endswith("+0000") or not cd.endswith("+0000"):
                     findings.append(f"commit {c[:10]}: not committed in UTC")
-                scan_text(f"commit {c[:10]} message", "\n".join(meta.splitlines()[5:]), terms, findings)
+                scan_text(f"commit {c[:10]} message", "\n".join(meta.splitlines()[6:]), terms, findings)
                 for n in [n for n in git("ls-tree", "-r", "--name-only", "-z", c).split("\0") if n]:
                     scan_text(f"commit {c[:10]} (file name) {n}", n, terms, findings)
                     scan_blob(f"commit {c[:10]}:{n}", git("show", f"{c}:{n}", binary=True), terms, findings)

@@ -82,8 +82,15 @@ def get(section=None):
                 "note": "Ask for one section to get its official address and the quoted words."}
     s = find(section)
     if not s:
-        raise LookupError(f"{section} is not in the navigator's statute reference. Sections held: "
-                          + ", ".join(x["section"] for x in sections()) + ".")
+        chapter = _key(section).split(":")[0]
+        held = [x["section"] for x in sections() if any(k.split(":")[0] == chapter for k in x["keys"])]
+        if len(held) == 1 and ":" not in _key(section):
+            s = next(x for x in sections() if x["section"] == held[0])
+        elif held and ":" not in _key(section):
+            raise LookupError(f"Ask for one section of chapter {chapter.upper()}. Sections held: {', '.join(held)}.")
+        if not s:
+            raise LookupError(f"{section} is not in the navigator's statute reference. Sections held: "
+                              + ", ".join(x["section"] for x in sections()) + ".")
     return {"section": s["section"], "title": s["title"], "official_urls": s["urls"], "checked": s["checked"],
             "text": s["text"],
             "note": "Quoted from the NH General Court's official site on the date checked. Statutes change: "

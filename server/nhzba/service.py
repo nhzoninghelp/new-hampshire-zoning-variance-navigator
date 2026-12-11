@@ -41,6 +41,15 @@ def _meeting_adapter(entry):
 def find_town_sources(town):
     e = registry.find(town)
     if not e:
+        res = _unknown_town(town)
+        if config.HOSTED:  # no folder on the user's computer to write to, and no server paths shown
+            res.pop("local_entry", None)
+        return res
+    return _known_town(e)
+
+
+def _unknown_town(town):
+    if True:
         return {"in_registry": False, "town": town,
                 "search_hints": ["Look only on the town's own website (usually a .gov, .us or .org domain "
                                  "naming the town) and on official hosts it links to.",
@@ -68,6 +77,9 @@ def find_town_sources(town):
                                               "years": [2015, None]},
                                  "ordinance": {"url": "<ordinance PDF or page>", "edition": "<as stated>"},
                                  "property_cards": {"adapter": "manual", "url": "<assessor card site>"}}}}
+
+
+def _known_town(e):
     out = {"in_registry": True, **registry.public_view(e)}
     # Say up front which sources are links only, and how to get their text.
     access = {}
@@ -128,7 +140,7 @@ def list_zba_meetings(town, frm=None, to=None, confirm=False):
     for y in years:
         if lo <= y <= hi:  # years outside the platform's span are not requested
             try:
-                out += a.list_year(e, y, refresh=(y == date.today().year))
+                out += a.list_year(e, y, refresh=True)  # the adapter re-reads only years still open
             except fetch.FetchError as ex:
                 if not (config.HOSTED and ex.code == "busy"):
                     raise
@@ -225,6 +237,8 @@ def _check_hosted_url(url):
     if not config.HOSTED:
         return
     host = (urlsplit(url).hostname or "").lower() if url.startswith("https://") else ""
+    if not re.fullmatch(r"[a-z0-9.-]+", host):  # no pattern characters reach the LIKE below
+        host = ""
     if host and (host in _registry_hosts() or cache.one(
             "SELECT 1 FROM meetings WHERE url LIKE ? LIMIT 1", (f"https://{host}/%",))):
         return
@@ -318,6 +332,8 @@ def _doc_payload(doc, pages, wanted=None):
 def get_document_text(url, pages=None):
     doc, ps = _doc_with_text(url)
     wanted = set(_parse_pages(pages)) if pages else None
+    if wanted and not any(p["page"] in wanted for p in ps):
+        raise LookupError(f"The document has {len(ps)} page(s); none of the pages asked for ({pages}) exist.")
     return _doc_payload(doc, ps, wanted)
 
 
@@ -327,14 +343,22 @@ def check_quotes(quotes):
         raise ValueError("Give between 1 and 40 quotes, each with url, quote and (for documents) page.")
     out = []
     for q in quotes:
-        url, words, page = (q or {}).get("url", ""), (q or {}).get("quote", ""), (q or {}).get("page")
+        if not isinstance(q, dict):
+            out.append({"url": "", "page": None, "quote": "", "found": None,
+                        "error": "each quote must be an object with url, quote and (for documents) page"})
+            continue
+        url, words, page = q.get("url") or "", q.get("quote") or "", q.get("page")
         r = {"url": url, "page": page, "quote": words}
         try:
-            if len(" ".join(str(words).split())) < 3:
+            if not isinstance(url, str) or not isinstance(words, str):
+                raise ValueError("url and quote must be text")
+            if len(re.findall(r"\w", words)) < 3:
                 raise ValueError("no quoted words given")
             sec = statutes.by_url(url)
             if sec:
-                r["found"] = quotes_mod.on_page(words, sec["quoted"])
+                # the reference writes quotation marks inside a quote as single marks
+                r["found"] = quotes_mod.on_page(str(words).replace('"', "'").replace("“", "'").replace("”", "'"),
+                                                sec["quoted"].replace('"', "'"))
                 r["source"] = f"{sec['section']} (reference copy checked {sec['checked']})"
                 if not r["found"]:
                     r["note"] = "Not in the navigator's copy of this statute; compare with the official text."
@@ -406,9 +430,14 @@ def get_document_page(url, page, region=None, dpi=150):
         return {"source_url": url, "page": int(page), "text": hit["text"],
                 "note": "Word file: page text, not an image. Pages follow the page breaks saved in the file, "
                         "so they may differ from a printed copy; quote the words, not the page layout."}
+    if doc["content_type"] and "html" in doc["content_type"]:
+        raise ValueError("This address is a web page, not a PDF: read it with get_document_text.")
     if region is not None:
-        region = (region["x0"], region["y0"], region["x1"], region["y1"]) if isinstance(region, dict) else tuple(region)
-        if not all(isinstance(v, (int, float)) and 0 <= v <= 1 for v in region) or region[0] >= region[2] \
+        try:
+            region = (region["x0"], region["y0"], region["x1"], region["y1"]) if isinstance(region, dict) else tuple(region)
+        except (KeyError, TypeError):
+            region = ()
+        if len(region) != 4 or not all(isinstance(v, (int, float)) and 0 <= v <= 1 for v in region) or region[0] >= region[2] \
                 or region[1] >= region[3]:
             raise ValueError("region needs x0 < x1 and y0 < y1, each a fraction of the page from 0 to 1.")
     n = doc.get("page_count")
@@ -587,7 +616,8 @@ def _minutes_doc(url, town, meeting_date, kind="minutes"):
     try:
         return _doc_with_text(url, town, kind, meeting_date, expect="pdf")
     except fetch.FetchError as ex:
-        _FAILED[url] = (ex.code, time.time())
+        if ex.code != "busy":  # a spent request budget says nothing about the file
+            _FAILED[url] = (ex.code, time.time())
         raise
 
 
@@ -828,6 +858,19 @@ def search_zba_cases(town, street=None, section=None, text=None, frm=None, to=No
     if text:
         rows = [r for r in rows if text.lower() in (r["relief"] or "").lower()]
     notes, stopped = {}, None
+    if with_decisions and not confirm and not config.HOSTED:
+        # Reading decisions fetches each meeting's minutes once: ask first when that is many requests.
+        undecided = {r["meeting_date"] for r in rows if r["decision"] is None}
+        listed = {m["meeting_date"] for m in cache.query(
+            "SELECT DISTINCT meeting_date FROM meetings WHERE town=? AND kind='minutes'", (e["id"],))}
+        saved = {d["meeting_date"] for d in cache.query(
+            "SELECT DISTINCT meeting_date FROM documents WHERE town=? AND kind='minutes'", (e["id"],))}
+        need = (undecided & listed) - saved
+        if len(need) > config.CONFIRM_THRESHOLD_REQUESTS:
+            return {"needs_confirm": True, "estimate": _estimate(len(need), _host_delay(e)),
+                    "message": f"Reading the decisions needs the minutes of {len(need)} meetings from the "
+                               "town's site. Ask the user, then call again with confirm=true, or narrow "
+                               "the dates."}
     if with_decisions:
         for r in rows:
             # Retry every undecided case: minutes may have been posted since, or the parser
@@ -979,6 +1022,7 @@ def index_status(town=None):
 
 def search_index(query, town=None, kind=None):
     t = registry.require(town)["id"] if town else None
+    query = "".join(ch for ch in str(query) if ch.isprintable() or ch == " ")
     return {"query": query, "hits": cache.search(query, t, kind),
             "note": "Searches only documents already saved on this computer; nothing new is fetched."}
 
@@ -1017,6 +1061,12 @@ def get_property_card(town, address=None, map_lot=None):
                 "message": "More than one parcel matched. Ask the user which one, then call again with "
                            "that exact address or map/lot."}
     c = (exact or cands)[0]
+    # The site's look-up completes what was typed ("1 MAIN ST" finds "10 MAIN ST"): a different
+    # street number is another property, so ask instead of returning it as the answer.
+    if want and not map_lot and c["value"].split()[:1] != want[:1] and want[0][:1].isdigit():
+        return {"found": False, "choose_one": cands[:15],
+                "message": f"No parcel is listed at exactly {' '.join(want)}; the closest match is shown. "
+                           "Ask the user to confirm the address, or call again with the map/lot."}
     url = vision.parcel_url(pc, c["pid"])
     # Read through the document cache, so quotes from the card can be cited and checked later.
     doc, _ = _doc_with_text(url, e["id"], "property_card", expect="html")

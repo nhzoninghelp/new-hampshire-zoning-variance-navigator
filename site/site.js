@@ -6,7 +6,7 @@
     button.addEventListener('click', function () {
       var source = document.getElementById(button.getAttribute('data-copy'));
       if (!source) return;
-      var text = source.textContent.trim();
+      var text = source.textContent.replace(/\s+/g, ' ').trim();
       var done = function () {
         button.textContent = copied;
         setTimeout(function () {

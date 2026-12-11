@@ -8,7 +8,7 @@ updated: 2026-12-11
 
 # Privacy policy
 
-New Hampshire Zoning Variance & ZBA Navigator is free and asks for no account, no sign-in and no payment. It has no analytics and no telemetry. It can be used in two ways: the plugin with its hosted connector, or the same code run on your own computer.
+New Hampshire Zoning Variance & ZBA Navigator is free and asks for no account, no sign-in and no payment. The plugin and its connector have no analytics and no telemetry. It can be used in two ways: the plugin with its hosted connector, or the same code run on your own computer.
 
 ## The plugin and its hosted connector
 

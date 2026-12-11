@@ -41,7 +41,7 @@ against its source.
 - **Deadlines:** the 30-day rehearing deadline (RSA 677:2) computed from the vote date, and the
   date the minutes and written decision are due (5 business days, RSA 676:3, II).
 - **Motion for rehearing:** a draft that sets out every ground, because grounds left out of the
-  motion cannot be raised on appeal: a one-page summary, the Board's words quoted and answered
+  motion cannot be raised on appeal unless the court allows them for good cause: a one-page summary, the Board's words quoted and answered
   from the record, and an exhibit index. Also an appeal of a zoning administrator's decision.
 - **Minutes and records:** requests for the written decision, minutes and case file, and
   corrections to draft minutes with exact video times.

@@ -99,9 +99,13 @@ RSA 677:2 gives 30 days from the Board's vote, not from the date the notice was 
 
 Your plans, application and letters are read by Claude in your conversation. They are never sent to the connector, which reads only public records from the towns' websites. See the [privacy policy](https://nhzoninghelp.com/privacy).
 
+### Which towns does it cover?
+
+Agendas and minutes are searched automatically for Windham, Nashua, Bedford, Portsmouth, Rye and Hanover. For other New Hampshire towns it works from the town's own website and the documents you share.
+
 ### Does it send or file anything?
 
-No. Nothing is filed, sent or posted for you.
+No. It only reads public records and drafts documents for you to review. Nothing is filed, sent or posted.
 
 ### What does it cost?
 

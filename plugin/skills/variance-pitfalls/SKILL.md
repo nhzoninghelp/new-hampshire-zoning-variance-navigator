@@ -5,7 +5,8 @@ description: "Checklist of the twelve problems that most often sink a New Hampsh
 
 # Twelve problems that sink residential variance requests
 
-A checklist for Mode A (before the hearing) and for hearing-review (after it). Each problem
+A checklist for Mode A (before the hearing), for hearing-review (after it) and for a
+neighbor's application review. Each problem
 names the skill that looks for it. Go through all twelve for every case.
 
 | # | Problem | What it looks like | Found by |

@@ -103,12 +103,32 @@ def nh_legal_holidays(year):
 RECORDS_DUE_AFTER = {"rehearing", "superior_court"}  # votes on an application or denying rehearing
 
 
+def national_holidays(year):
+    """Federal holidays that RSA 288:1 does not list, and the weekdays on which a federal holiday
+    falling on a weekend is observed (5 U.S.C. 6103). RSA 91-A:2, II excludes "national and state
+    holidays" from business days; counting these too gives the later, safer date."""
+    days = {}
+    fixed = {date(year, 1, 1): "New Year's Day", date(year, 6, 19): "Juneteenth",
+             date(year, 7, 4): "Independence Day", date(year, 11, 11): "Veterans Day",
+             date(year, 12, 25): "Christmas Day", date(year + 1, 1, 1): "New Year's Day"}
+    for d, name in fixed.items():
+        if d.weekday() == 5:
+            days[d - timedelta(days=1)] = name + " (federal observance)"
+        elif d.weekday() == 6:
+            days[d + timedelta(days=1)] = name + " (federal observance)"
+        elif d.year == year:
+            days[d] = name
+    return {d: n for d, n in days.items() if d.year == year}
+
+
 def add_business_days(d0, n, extra_closed=()):
-    """The nth business day after d0: weekends, NH legal holidays and extra closed days skipped."""
+    """The nth business day after d0: weekends, national and NH legal holidays and extra closed
+    days skipped."""
     d, left = d0, n
     while left:
         d += timedelta(days=1)
-        if d.weekday() < 5 and d not in nh_legal_holidays(d.year) and d not in extra_closed:
+        if (d.weekday() < 5 and d not in nh_legal_holidays(d.year) and d not in national_holidays(d.year)
+                and d not in extra_closed):
             left -= 1
     return d
 
@@ -118,7 +138,10 @@ def compute(start, kind, extra_closed=()):
     if kind not in RULES:
         raise ValueError(f"type must be one of {', '.join(RULES)}")
     r = RULES[kind]
-    d0 = date.fromisoformat(start)
+    try:
+        d0 = date.fromisoformat(str(start).strip())
+    except ValueError:
+        raise ValueError(f"vote_date must be a full date as YYYY-MM-DD, not {start!r}.")
     if not 1900 <= d0.year <= 2200:
         raise ValueError(f"The vote date {start} is out of range.")
     raw = d0 + timedelta(days=r["days"])   # RSA 21:35, I: start day excluded, last day included
@@ -161,8 +184,11 @@ def compute(start, kind, extra_closed=()):
             "what": "The minutes of the meeting with the written decision (reasons and any conditions) "
                     "should be on file and open to inspection by this date: 5 business days after the vote.",
             "rule": "RSA 676:3, II and RSA 91-A:2, II (business days: Monday to Friday, excluding national "
-                    "and state holidays).",
-            "if_late": "If they were filed later, RSA 677:2 allows a motion for rehearing to be amended within "
-                       "30 days after the date they were actually filed. Note the date you saw or received them.",
+                    "and state holidays; a federal holiday observed on a Friday or Monday is not counted).",
+            "if_late": ("If they were filed later, RSA 677:2 allows a motion for rehearing to be amended within "
+                        "30 days after the date they were actually filed. Note the date you saw or received them."
+                        if kind == "rehearing" else
+                        "Note the date you saw or received them, and tell your attorney if they were late. "
+                        "The 30 days for the court appeal still run from the vote."),
         }
     return out

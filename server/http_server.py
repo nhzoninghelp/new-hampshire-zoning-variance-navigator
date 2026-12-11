@@ -196,10 +196,11 @@ class Handler(BaseHTTPRequestHandler):
         try:
             for m in msgs:
                 method = m.get("method") if isinstance(m, dict) else None
-                tool = ((m.get("params") or {}).get("name") if method == "tools/call" else None)
+                params = m.get("params") if isinstance(m, dict) else None
+                tool = params.get("name") if method == "tools/call" and isinstance(params, dict) else None
                 with _work:
                     r = nhzba_server.respond(m)
-                _log(method, tool if tool in _TOOL_NAMES else None,
+                _log(method, tool if isinstance(tool, str) and tool in _TOOL_NAMES else None,
                      "error" if r and "error" in r else "ok", started)
                 if r is not None:
                     out.append(r)
