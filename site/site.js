@@ -23,3 +23,21 @@
     });
   });
 })();
+
+// Phone menu (details.menu): close it after a link is chosen (links to a section of the same page
+// would otherwise leave it open over the content) and on Escape.
+(function () {
+  var menu = document.querySelector('nav.site details.menu');
+  if (!menu) return;
+  menu.querySelectorAll('a').forEach(function (link) {
+    link.addEventListener('click', function () {
+      menu.open = false;
+    });
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && menu.open) {
+      menu.open = false;
+      menu.querySelector('summary').focus();
+    }
+  });
+})();
