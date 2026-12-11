@@ -327,7 +327,7 @@ Quotes:
 (OPD handbook IV-2 cites Trefethen v. Town of Derry, 164 N.H. 754 (2013), applying II to rehearing.)
 
 ## RSA 672:3 Abutter (relevant: defines who may move for rehearing / appeal)
-URL: https://gc.nh.gov/rsa/html/LXIV/672/672-3.htm  (checked 2026-11-30)
+URL: https://gc.nh.gov/rsa/html/LXIV/672/672-3.htm  (checked 2026-12-11)
 Source: "1983, 447:1. 1986, 33:2. 2002, 216:1, eff. July 15, 2002. 2024, 130:3, eff. Sept. 1, 2024."
 Quote: "'Abutter' means any person whose property is located in New Hampshire and adjoins or is
 directly across the street or stream from the land under consideration by the local land use
@@ -336,6 +336,67 @@ property between the projected points "or is within 50 feet of any projected poi
 considered an abutter." "For purposes of receiving testimony only, and not for purposes of
 notification, the term 'abutter' shall include any person who is able to demonstrate that his
 land will be directly affected by the proposal under consideration."
+Notice to shared ownership: "For purposes of receipt of notification by a municipality of a local
+land use board hearing, in the case of an abutting property being under a condominium or other
+collective form of ownership, the term abutter means the officers of the collective or
+association, as defined in RSA 356-B:3, XXIII." For a manufactured housing park, "the term
+"abutter" includes the manufactured housing park owner and the tenants who own manufactured
+housing which adjoins or is directly across the street or stream from the land under
+consideration by the local land use board."
+
+## RSA 21:53 Verified Mail
+URL: https://gc.nh.gov/rsa/html/I/21/21-53.htm  (checked 2026-12-11)
+Source: "2019, 242:2, eff. Oct. 10, 2019."
+Quote: "The term "verified mail" means any method of mailing that is offered by the United States
+Postal Service or any other carrier, and which provides evidence of mailing."
+(RSA 676:7, I(a) requires notice of a ZBA hearing to the appellant, abutters and restriction
+holders by verified mail.)
+
+## RSA 91-A:2 Meetings Open to Public (minutes)
+URL: https://gc.nh.gov/rsa/html/VI/91-A/91-A-2.htm  (checked 2026-12-11)
+Source: "... 2023, 188:1, eff. Oct. 3, 2023. 2025, 112:1, eff. Aug. 22, 2025."
+Quotes:
+- II: "Any person shall be permitted to use recording devices, including, but not limited to, tape
+  recorders, cameras, and videotape equipment, at such meetings."
+- II: "Minutes of all such meetings, including nonpublic sessions, shall include the names of
+  members, persons appearing before the public bodies, a brief description of the subject matter
+  discussed and final decisions, the start time and end time of the meeting, and name of the
+  person who produced the minutes. The names of the members who made or seconded each motion shall
+  be recorded in the minutes."
+- II: "minutes shall be promptly recorded and open to public inspection not more than 5 business
+  days after the meeting"
+- II: "For the purposes of this paragraph, a business day means the hours of 8 a.m. to 5 p.m. on
+  Monday through Friday, excluding national and state holidays."
+
+## RSA 91-A:4 Minutes and Records Available for Public Inspection
+URL: https://gc.nh.gov/rsa/html/VI/91-A/91-A-4.htm  (checked 2026-12-11)
+Source: "... 2024, 49:1, 2, eff. Aug. 13, 2024. 2026, 206:5, eff. Aug. 31, 2026."
+Quotes:
+- I: "Every citizen during the regular or business hours of all public bodies or agencies, and on
+  the regular business premises of such public bodies or agencies, has the right to inspect all
+  governmental records in the possession, custody, or control of such public bodies or agencies,
+  including minutes of meetings of the public bodies, and to copy and make memoranda or abstracts
+  of the records or minutes so inspected, except as otherwise prohibited by statute or RSA 91-A:5."
+- II: "After the completion of a meeting of a public body, every citizen, during the regular or
+  business hours of such public body, and on the regular business premises of such public body,
+  has the right to inspect all notes, materials, tapes, or other sources used for compiling the
+  minutes of such meetings"
+- IV(a): "Each public body or agency shall, upon request for any governmental record reasonably
+  described, make available for inspection and copying any such governmental record within its
+  files when such records are immediately available for such release"
+- IV(b): "If a public body or agency is unable to make a governmental record available for
+  immediate inspection and copying the public body or agency shall, within 5 business days of a
+  request: (1) Make such record available; (2) Deny the request; or (3) Provide a written statement
+  of the time reasonably necessary to determine whether the request shall be granted or denied and
+  the reason for the delay, and an itemized estimate of the cost of making the record available if
+  a charge would be incurred under paragraph VIII."
+- IV(c): "A public body or agency denying the request in whole or in part shall provide a written
+  statement of the specific exemption authorizing the withholding of the record and a brief
+  explanation of how the exemption applies to the record withheld."
+- IV(d): "the person requesting the copy may be charged the actual cost of providing the copy" and
+  "No cost or fee shall be charged for the inspection or delivery, without copying, of
+  governmental records, whether in paper, electronic, or other form, except as provided in
+  paragraph VIII."
 
 ## RSA 674:16 Grant of Power (only for context)
 URL: https://gc.nh.gov/rsa/html/LXIV/674/674-16.htm  (checked 2026-11-30)

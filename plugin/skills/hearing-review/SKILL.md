@@ -15,6 +15,11 @@ Say once, at the start: *This helps you prepare; it is not legal advice. Have a 
   the title they saw shows the hearing date. Save it in `case` as `hearing_video` (`url`,
   `title`, `meeting_date`, `source: "user"`) and cite it with the `[[vid:]]` times. Do not open
   the video page yourself.
+- Before relying on a recording or transcript, check it covers this case: the case read into
+  the record at the start, the address, the applicant's name as noticed. Meetings are often
+  split into several files, and a file can hold another case.
+- When the user transcribed only a clip, ask where the clip starts in the full recording and
+  add that offset to every time, so each `[[vid:]]` time matches the full video.
 - Transcript: if the user has one (captions as VTT or SRT, a text file, or pasted), keep it in
   `inputs/` as `transcript` with its original ending. If they have none, ask them to watch the
   passages that matter and give you the time and the exact words for each; machine transcripts
@@ -36,7 +41,14 @@ Say once, at the start: *This helps you prepare; it is not legal advice. Have a 
 4. Every section in the notice: was each one decided?
 5. Procedure: the Rules of Procedure order (presentation, public comment, **applicant's
    response**, deliberation, vote), who sat and voted, alternates seated, conflicts disclosed.
-6. Timing: was the decision filed within 5 business days (RSA 676:3, II)? Quote it with `get_nh_statute`.
+   Also check: did an alternate who was not seated give views on the criteria; was the motion
+   worded so the vote is clear (a motion "to deny" voted down is not a grant); did the rules
+   require members voting no to say which criterion failed, and did they.
+6. Timing: was the decision filed within 5 business days (RSA 676:3, II)? Quote it with `get_nh_statute`;
+   `deadline` gives the date. If not, town-correspondence drafts the request.
+7. Minutes: when the draft minutes are out, compare them with the transcript. Errors that
+   matter (a wrong figure, a wrong plan date, a missing statement) can be sent as a correction
+   request with video times before the Board approves the minutes (town-correspondence).
 
 ## Output
 

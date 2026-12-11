@@ -8,7 +8,7 @@ updated: 2026-12-11
 
 # Help with a zoning variance in New Hampshire
 
-Free help for homeowners with a Zoning Board of Adjustment (ZBA) case, inside Claude. Before the hearing it checks the engineer's plans and the numbers in your application, finds every zoning ordinance section the project touches and the ZBA's past decisions on your street, and drafts the five-criteria argument, neighbor letters and a hearing outline. After a denial it reviews what the Board relied on, computes the rehearing deadline and drafts the motion for rehearing. Every quote is checked against the record.
+Free help for homeowners with a Zoning Board of Adjustment (ZBA) case, inside Claude. Before the hearing it checks the engineer's plans and the numbers in your application, finds every zoning ordinance section the project touches and the ZBA's past decisions on your street, builds the abutter list and mailing labels, and drafts the five-criteria argument, neighbor letters, messages to the land use office and a hearing outline. After a denial it reviews what the Board relied on, computes the rehearing deadline and drafts the motion for rehearing. Neighbors who receive a hearing notice can use it to review the application. Every quote is checked against the record.
 
 Not legal advice. Have a New Hampshire land-use attorney review anything before it is filed. Nothing is filed, sent or posted for you.
 
@@ -42,6 +42,8 @@ Skip this if you added the plugin: it already includes the connector, and adding
 - "Which sections of the Bedford zoning ordinance does a 12-foot side setback touch?"
 - "How big are the houses on my street, compared with what I want to build?"
 - "The Board denied my variance on March 3. When is the rehearing deadline, and what should the motion say?"
+- "Make the abutter list and mailing labels for my application."
+- "I got a hearing notice for my neighbor's addition. What are they asking for, and does it hold up?"
 
 ## What it does
 
@@ -51,13 +53,20 @@ Skip this if you added the plugin: it already includes the connector, and adding
 - **Ordinance check:** every section of the current ordinance the project touches, and whether the relief requested and noticed matches the relief needed.
 - **Past ZBA decisions:** earlier cases on your street, nearby or under the same sections, with the decision, the vote and the words of the motion from the minutes, including denials.
 - **Neighborhood data:** nearby lot sizes and building footprints from the assessor's records, with your proposal placed among them.
-- **The five variance criteria** (RSA 674:33) argued from the verified facts, a plain letter for abutters, and a timed hearing outline.
+- **Abutter list and mailing labels:** who must be notified under RSA 672:3 and RSA 676:7, checked row by row against the owner records you copy from the town, the table the town asks for, label sheets in the number of sets required, and the fees.
+- **The five variance criteria** (RSA 674:33) argued from the verified facts, with a self-check for template text and claims without facts, a plain letter for abutters, and a timed hearing outline.
+- **Messages to the land use office:** one consolidated submission for the Board's packet, procedural questions, and the owner's authorization for a representative.
+
+### For neighbors
+
+- **Application review:** whether you were entitled to notice and got it, what is requested, whether the numbers and the five criteria hold up, and a factual comment letter to the Board.
 
 ### After a decision
 
 - **Hearing review:** what members said and relied on, with times from the video, wrong facts that entered the record, and findings made or missing.
-- **Deadlines:** the 30-day rehearing deadline (RSA 677:2) from the vote date, and the deadlines for the superior court or the Housing Appeals Board.
-- **Motion for rehearing:** a draft that sets out every ground, because grounds left out of the motion cannot be raised on appeal.
+- **Deadlines:** the 30-day rehearing deadline (RSA 677:2) from the vote date, the date the minutes and written decision are due (RSA 676:3), and the deadlines for the superior court or the Housing Appeals Board.
+- **Motion for rehearing:** a draft that sets out every ground, because grounds left out of the motion cannot be raised on appeal: a one-page summary, the Board's words quoted and answered from the record, and an exhibit index.
+- **Records:** requests for the written decision, minutes and case file under RSA 91-A, and corrections to draft minutes with exact video times.
 
 **The package:** Word and PDF files numbered by version, a lettered exhibits packet, and a check of every quote against the town's record before each export.
 

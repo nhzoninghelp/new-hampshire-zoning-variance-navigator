@@ -68,6 +68,12 @@ class Statutes(unittest.TestCase):
         s = service.get_nh_statute("RSA 674:33")
         self.assertTrue(s["official_urls"][0].startswith("https://gc.nh.gov/"))
         self.assertEqual(service.get_nh_statute("679:6")["section"], "RSA 679")
+        for q, want in (("91-A:4", "RSA 91-A:4"), ("RSA 91-A:2, II", "RSA 91-A:2"), ("21:53", "RSA 21:53"),
+                        ("674:33-a", "RSA 674:33-a")):
+            self.assertEqual(service.get_nh_statute(q)["section"], want)
+        u = statutes.find("91-A:4")["urls"][0]
+        r = service.check_quotes([{"url": u, "quote": "within 5 business days of a request"}])
+        self.assertTrue(r["results"][0]["found"] if "results" in r else r[0]["found"])
         with self.assertRaises(LookupError):
             service.get_nh_statute("123:4")
 

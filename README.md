@@ -1,7 +1,8 @@
 # New Hampshire Zoning Variance & ZBA Navigator
 
 A free Claude plugin that helps New Hampshire homeowners prepare for the Zoning
-Board of Adjustment (ZBA) and, after a denial, prepare a motion for rehearing.
+Board of Adjustment (ZBA) and, after a denial, prepare a motion for rehearing. Neighbors who
+receive a hearing notice can use it to review the application.
 
 It reads the town's own public records (agendas, minutes, decisions, the zoning ordinance,
 property cards) and your own documents (the engineer's plans, the application, a hearing
@@ -24,16 +25,31 @@ against its source.
   same sections, with the decision, the vote and a quote from the minutes.
 - **Neighborhood data:** a table of nearby lot sizes and building footprints from assessing
   records, with your proposal placed in it.
-- **Hearing preparation:** a draft argument on the five variance criteria (RSA 674:33), a
-  timed presentation outline, a "correct the record" sheet, and letters for abutters.
+- **Abutter list and mailing labels:** who must be notified (RSA 672:3, RSA 676:7), checked
+  against the owner records you copy from the town, the abutter table, label sheets in the
+  number of sets the town asks for, and the fees. The plugin never looks up owners itself.
+- **Messages to the land use office:** one consolidated packet submission, procedural
+  questions, records requests under RSA 91-A, and the owner's authorization for a representative.
+- **Hearing preparation:** a draft argument on the five variance criteria (RSA 674:33) with a
+  self-check for template text and claims without facts, a timed presentation outline, a
+  "correct the record" sheet, and letters for abutters.
 
 **After a decision (Mode B)**
 
 - **Hearing review:** what members said and relied on, with timestamped quotes from a
   transcript, and wrong facts that entered the record.
-- **Deadlines:** the 30-day rehearing deadline (RSA 677:2) computed from the vote date.
+- **Deadlines:** the 30-day rehearing deadline (RSA 677:2) computed from the vote date, and the
+  date the minutes and written decision are due (5 business days, RSA 676:3, II).
 - **Motion for rehearing:** a draft that sets out every ground, because grounds left out of the
-  motion cannot be raised on appeal.
+  motion cannot be raised on appeal: a one-page summary, the Board's words quoted and answered
+  from the record, and an exhibit index. Also an appeal of a zoning administrator's decision.
+- **Minutes and records:** requests for the written decision, minutes and case file, and
+  corrections to draft minutes with exact video times.
+
+**For neighbors**
+
+- **Application review:** whether you were entitled to notice and got it, what is requested,
+  whether the numbers and the five criteria hold up, and a factual comment letter to the Board.
 
 **The package:** PDF and Word files, numbered by version, with a lettered exhibits packet.
 Every quote is checked against its source before export.
@@ -78,11 +94,13 @@ from what is already saved.
 | `/nhzba-start` | Set up a case folder, deadlines and a checklist |
 | `/nhzba-review-plan` | Review the plan set, application, narrative and engineer's terms |
 | `/nhzba-check-ordinance` | Sections the project touches; relief requested vs needed |
+| `/nhzba-abutters` | Abutter list, mailing labels and notice fees |
 | `/nhzba-precedents` | Property history and earlier cases |
 | `/nhzba-neighborhood` | Neighborhood lot and footprint table |
 | `/nhzba-hearing-prep` | Five-criteria argument, abutter letters, hearing outline |
 | `/nhzba-after-decision` | Hearing review and motion for rehearing |
 | `/nhzba-build-package` | Check every quote and export the package |
+| `/nhzba-neighbor-review` | Review a neighbor's application and draft a comment letter |
 
 ## Run it on your own computer
 

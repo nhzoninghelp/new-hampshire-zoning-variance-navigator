@@ -24,11 +24,12 @@ other file is Markdown.
 - `case`: the facts, as `{"facts": {"<id>": {"value", "unit", "source", "verified"}}, "mode", "town", ...}`
 - `checklist`: open items, every [CONFIRM], filing steps, deadline, fees, where and how to file
 - `main/`: Mode A `review` (and `criteria`); Mode B `motion`
-- `analysis/`: `relief-needed`, `plan-findings`, `board-profile`, `hearing-review`
+- `analysis/`: `relief-needed`, `plan-findings`, `board-profile`, `hearing-review`,
+  `application-review` (a neighbor's review)
 - `sources/sources`: authorities, each with id, title, url, pages_relied_on, used_in, checked (date)
 - `records/`: word-for-word extracts from town records, one file per document
-- `data/`: `neighborhood`, `prior-cases`
-- `letters/`: drafts for neighbors
+- `data/`: `neighborhood`, `prior-cases`, `abutters`
+- `letters/`: drafts for neighbors and for the land use office, and `mailing-labels` (Word)
 - `exhibits/exhibits`: a list of `{"letter": "A", "file": "inputs/<file>", "title", "description", "include": true}`
 - `engineer/`: `findings`, `questions`, `engagement-checklist`
 - `hearing/`: `outline`, `correct-the-record` (optional)

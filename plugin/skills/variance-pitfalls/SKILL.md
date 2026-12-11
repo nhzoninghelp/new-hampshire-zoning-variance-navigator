@@ -1,12 +1,12 @@
 ---
 name: variance-pitfalls
-description: "Checklist of the ten problems that most often sink a New Hampshire residential zoning variance request - a wrong key number, outdated drawings, a substitute presenter, no neighborhood data, prior variances not cited, and more - each with the skill that finds it. Use to check a ZBA filing before the hearing, or to look for rehearing grounds after a denial."
+description: "Checklist of the twelve problems that most often sink a New Hampshire residential zoning variance request - a wrong key number, outdated drawings, a substitute presenter, no neighborhood data, prior variances not cited, an incomplete abutter list, a narrative with template text, and more - each with the skill that finds it. Use to check a ZBA filing before the hearing, or to look for rehearing grounds after a denial."
 ---
 
-# Ten problems that sink residential variance requests
+# Twelve problems that sink residential variance requests
 
 A checklist for Mode A (before the hearing) and for hearing-review (after it). Each problem
-names the skill that looks for it. Go through all ten for every case.
+names the skill that looks for it. Go through all twelve for every case.
 
 | # | Problem | What it looks like | Found by |
 |---|---|---|---|
@@ -20,6 +20,8 @@ names the skill that looks for it. Go through all ten for every case.
 | 8 | Rules of Procedure unknown | The rules give the applicant a chance to respond after public comment, or set a filing deadline for new material, and the applicant doesn't use or meet it. | hearing-prep, hearing-review |
 | 9 | Property history unused | An earlier variance on the lot (and its conditions), or a permit proving a structure was lawfully built, isn't mentioned or is contradicted by the plans. | property-history |
 | 10 | Sensitive side issues | Septic designed for fewer bedrooms than the plans could be read to show (a "study" with a closet), a shoreland or wetland issue, a height question. The owner should decide how to handle it before the Board asks. | plan-review (side issues) |
+| 11 | Notice problems | An abutter missing from the list (a strip lot, a lot across the street, a condominium association, a recent sale), a section missing from the notice, labels or fees not as the town asks. The hearing is advertised again and moves a month. | abutter-notice, ordinance-check |
+| 12 | A narrative that reads as a template | Sentences about things the project doesn't involve, "similar to the neighborhood" with no facts behind it, a hardship section that never names the lot's special conditions. Read aloud at the hearing, it costs credibility. | criteria-builder (self-check) |
 
 How to report them: each problem found becomes a finding (with the record it comes from) or a
 checklist item, with a side note on what the Board may say and how to answer. If a problem was

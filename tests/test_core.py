@@ -85,6 +85,17 @@ class Deadlines(unittest.TestCase):
         h = deadlines.nh_legal_holidays(2033)  # July 4, 2033 is a Monday; Christmas 2033 is a Sunday
         self.assertIn(date(2033, 12, 26), h)
 
+    def test_records_due_five_business_days(self):
+        r = deadlines.compute("2031-03-04", "rehearing")  # Tue; 5 business days later is Tue 2031-03-11
+        self.assertEqual(r["records_due"]["date"], "2031-03-11")
+        self.assertIn("RSA 676:3, II", r["records_due"]["rule"])
+        # Thanksgiving week 2030: vote Tue Nov 26, holiday Thu Nov 28 skipped -> Wed Dec 4
+        self.assertEqual(deadlines.compute("2030-11-26", "superior_court")["records_due"]["date"], "2030-12-04")
+        self.assertEqual(deadlines.compute("2031-03-04", "rehearing", ["2031-03-07"])["records_due"]["date"],
+                         "2031-03-12")
+        self.assertNotIn("records_due", deadlines.compute("2031-03-04", "hab"))
+        self.assertNotIn("records_due", deadlines.compute("2031-03-04", "admin_appeal"))
+
     def test_quotes_carry_statute_and_confirm(self):
         for kind in deadlines.RULES:
             r = deadlines.compute("2031-01-10", kind)

@@ -11,6 +11,10 @@ Say once, at the start: *This helps you prepare; it is not legal advice. Have a 
    order of the hearing, time limits, when new material must be filed, and whether the applicant
    may **respond after public comment** (rebuttal). If the rules give a rebuttal, put a line in
    the outline: "Ask the Chair for the chance to respond before the public portion closes."
+   A common order: the case read into the record; preliminary matters (the owner's authorization
+   for a representative, other boards' memos); the presentation; Board questions; the public; the
+   applicant's response; then deliberation, when no one else may speak. **Correct any wrong
+   number during the response**, because once deliberation starts it can't be done.
 2. **Who presents:** the person who knows the plans (see engineer-engagement). The owner can
    speak too.
 3. **Outline** (`hearing/outline`), with minutes: the request in one sentence with the
@@ -20,12 +24,22 @@ Say once, at the start: *This helps you prepare; it is not legal advice. Have a 
 4. **Correct the record** (`hearing/correct-the-record`): every number the Board may get
    wrong, stated correctly with the arithmetic and the exhibit (for example gross vs net
    footprint).
+   Members often drive by the site and use the town's map viewer, whose aerial photos can be
+   years old: bring current dated photos of the property and the views that matter.
 5. **Likely questions:** from board-profile, the analysis files and side notes; each with a
    short answer and the exhibit.
-6. **Last-week checklist:** copies of exhibits for each member, the plan set at a readable
+   Expect questions about "essential character", overcrowding and the cumulative effect of
+   similar requests; answer with the neighborhood table and prior decisions nearby, with votes.
+   Remember that failing one criterion means the variance fails: no criterion can be left weak.
+6. **Conditions:** the Board may grant with conditions. Prepare one or two the owner could
+   accept (a limit on bedrooms, screening, no further expansion toward a line) so they can be
+   offered if a member hesitates.
+7. **Last-week checklist:** copies of exhibits for each member, the plan set at a readable
    size, letters submitted, presenter confirmed, what to do if a member is absent (some boards
-   allow asking for a continuance when fewer than five members sit; check the rules).
-7. **Continuance:** when to ask for one (new information, wrong notice, missing presenter),
+   allow asking for a continuance when fewer than five members sit; check the rules), the
+   owner's signed authorization if someone else presents, and support letters already in the
+   record (letters gathered after the vote are not new evidence for a rehearing).
+8. **Continuance:** when to ask for one (new information, wrong notice, missing presenter),
    and that it is the Board's decision.
 
 Write into the case folder using the package-builder skill's conventions: facts in `case` referred to as `{{fact:id}}`, every quote as a citation tag that can be checked (`check_quotes` for town records and statutes), side notes as `> [!NOTE]`, `[CONFIRM]` on anything not verified (and a line for it in `checklist`).

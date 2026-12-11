@@ -189,8 +189,9 @@ TOOLS = [
          "Computes the last day to file after a ZBA vote under New Hampshire law: motion for rehearing "
          "(RSA 677:2), superior court appeal (RSA 677:4), Housing Appeals Board (RSA 679:6) or appeal of an "
          "administrative decision (RSA 676:5). Counts calendar days from the day after the vote (RSA 21:35) "
-         "and moves a weekend or NH legal holiday to the next business day. Returns the statute text and "
-         "link. A calculation only, not legal advice.",
+         "and moves a weekend or NH legal holiday to the next business day. For a vote on an application or "
+         "on a rehearing, also gives the date the minutes and written decision are due (5 business days, "
+         "RSA 676:3, II). Returns the statute text and link. A calculation only, not legal advice.",
          {"vote_date": DATE, "type": {"type": "string",
                                       "enum": ["rehearing", "superior_court", "hab", "admin_appeal"]},
           "holidays": {"type": "array", "items": S,

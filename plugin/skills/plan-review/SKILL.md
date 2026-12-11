@@ -58,7 +58,8 @@ setback rules (from the ordinance-check skill or `records/`). Keep the user's fi
    substantial relationship between the ordinance's general purposes and their application to
    this property, and (B) the proposed use is reasonable? (Or, failing that, the alternative
    test in I(b)(2).) Quote with `get_nh_statute`. Does it argue every section listed in
-   the notice?
+   the notice? Run the self-check in the criteria-builder skill (template text left in, claims
+   without facts, missing hardship parts, footnotes, definitions).
 9. **Could the need for relief be reduced or removed?** Smaller footprint, different placement,
    using the existing footprint, a lot line adjustment. List options for the engineer to price.
 
@@ -71,7 +72,14 @@ Write into the case folder (see the package-builder skill for conventions):
   arithmetic**, **Why it matters at the hearing**. Most important first.
 - `engineer/questions`: a polite, numbered "Questions for your engineer" list the user can
   e-mail: short, specific, each tied to a sheet and a finding. No accusations.
+- A **one-line figure for the presenter** for each key number, with its method ("the footprint
+  grows from 1,400 to 1,820 square feet, 30 percent, counting the porch being enclosed as
+  existing"), so no one has to work it out at the hearing.
 - Facts into `case` (`lot_area_sf`, `existing_coverage_sf`, `net_new_footprint_sf`, ...),
   each with its source (`"source": "plan set p.2 C-2 zoning table"`) and `verified`.
+
+**Records to compare the plans with:** the lot area on the plan, in the assessing records and in
+earlier decisions (they often differ; say which one the plan uses and why), earlier variances
+and their conditions, and the septic approval's bedroom count.
 
 Plain English: explain "building coverage", "setback", "nonconforming" the first time.

@@ -4,9 +4,11 @@ Help for New Hampshire homeowners with a zoning variance or a Zoning Board of Ad
 case. It pairs the New Hampshire Zoning Variance & ZBA Navigator connector with skills that tell
 Claude how to use it. Before the hearing it checks the engineer's plans and the numbers in the
 application, finds the zoning ordinance sections the project touches and earlier ZBA decisions
-in your town, and drafts the five-criteria argument, neighbor letters and a hearing outline.
-After a denial it reviews what the Board relied on, computes the deadline and drafts a motion
-for rehearing. Every quote is checked against the record before it goes into a draft.
+in your town, builds the abutter list and mailing labels, drafts the five-criteria argument,
+neighbor letters, messages to the land use office and a hearing outline. After a denial it
+reviews what the Board relied on, computes the deadlines and drafts a motion for rehearing.
+Neighbors can use it too, to review an application they were notified about. Every quote is
+checked against the record before it goes into a draft.
 
 Not legal advice: have a New Hampshire land-use attorney review anything before it is filed.
 Nothing is filed, sent or posted for you.
@@ -20,6 +22,9 @@ Ask a question such as:
 - "Check my engineer's plan set: is the lot coverage right?"
 - "The Board denied my variance on March 3. When is the rehearing deadline, and what should the
   motion say?"
+- "Make the abutter list and mailing labels for my application."
+- "I got a hearing notice for my neighbor's addition. What are they asking for, and does it hold
+  up?"
 
 Or start with the `nhzba-start` skill. Town records are covered best for Windham, Nashua,
 Bedford, Portsmouth, Rye and Hanover; for other towns it works from the documents you share and
@@ -29,8 +34,9 @@ the town's own website.
 
 | Skill                | What it does                                                                                 |
 | -------------------- | -------------------------------------------------------------------------------------------- |
-| Case intake          | Asks where you are (before the hearing, or after a decision), gathers documents and deadlines |
+| Case intake          | Asks where you are (applicant before or after the vote, or neighbor), gathers documents and deadlines |
 | Ordinance check      | Every ordinance section the project touches, and whether the notice lists them all           |
+| Abutter notice       | Who must be notified, the abutter table, mailing labels in the sets the town asks for, and fees |
 | Plan review          | Recomputes lot area, setbacks, coverage and net new footprint from the plans                 |
 | Engineer engagement  | What your engineer or surveyor was hired to do, and what is missing                          |
 | Property history     | Earlier variances, conditions and permits on the property                                    |
@@ -39,9 +45,12 @@ the town's own website.
 | Neighborhood data    | Lot sizes and building footprints nearby, from the assessor's records                        |
 | Criteria builder     | The five variance criteria, argued from the verified facts                                   |
 | Neighbor outreach    | A plain explanation for abutters and an optional support letter                              |
+| Town correspondence  | Short messages to the land use office: one packet submission, questions, records requests, minutes corrections |
+| Application review   | For neighbors: review an application you were notified about and draft a comment letter     |
 | Hearing prep         | A timed outline and a one-page "correct the record" sheet                                    |
 | Hearing review       | What was said and relied on at the hearing, with times, and what may be grounds for rehearing |
-| After decision       | Deadlines, the motion for rehearing, and the appeal options                                  |
+| After decision       | Deadlines, the motion for rehearing, the appeal options, and appeals of administrative decisions |
+| Variance pitfalls    | The twelve problems that most often sink a request, each with the skill that finds it        |
 | Package builder      | Checks every quote and assembles the versioned case package and lettered exhibits            |
 
 ## What it runs and sends

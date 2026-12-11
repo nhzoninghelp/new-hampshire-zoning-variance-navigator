@@ -9,6 +9,8 @@ Sources (gc.nh.gov, read 2026-11-30 and 2026-12-09):
 - RSA 21:35, I: the starting day is excluded; II: a filing date that falls on a Saturday, Sunday
   or legal holiday is timely if received the next business day.
 - RSA 288:1 and 288:2: NH legal holidays; a holiday on a Sunday is observed on Monday.
+- RSA 676:3, II and RSA 91-A:2, II (read 2026-12-11): minutes and the written decision on file
+  within 5 business days of the vote; business days are Monday to Friday, excluding holidays.
 """
 
 from datetime import date, timedelta
@@ -98,6 +100,19 @@ def nh_legal_holidays(year):
     return days
 
 
+RECORDS_DUE_AFTER = {"rehearing", "superior_court"}  # votes on an application or denying rehearing
+
+
+def add_business_days(d0, n, extra_closed=()):
+    """The nth business day after d0: weekends, NH legal holidays and extra closed days skipped."""
+    d, left = d0, n
+    while left:
+        d += timedelta(days=1)
+        if d.weekday() < 5 and d not in nh_legal_holidays(d.year) and d not in extra_closed:
+            left -= 1
+    return d
+
+
 def compute(start, kind, extra_closed=()):
     """start: ISO date string of the vote or decision. Returns a dict with the due date and its basis."""
     if kind not in RULES:
@@ -123,7 +138,7 @@ def compute(start, kind, extra_closed=()):
         else:
             break
         due += timedelta(days=1)
-    return {
+    out = {
         "type": kind,
         "counted_from": f"{d0.isoformat()} ({r['from']})",
         "day_30": raw.isoformat(),
@@ -139,3 +154,15 @@ def compute(start, kind, extra_closed=()):
         "confirm": "[CONFIRM] Check this date with the town office and a New Hampshire land-use attorney. "
                    "File early: the motion must be received by the deadline, not mailed by it.",
     }
+    if kind in RECORDS_DUE_AFTER:
+        rd = add_business_days(d0, 5, closed)
+        out["records_due"] = {
+            "date": rd.isoformat(),
+            "what": "The minutes of the meeting with the written decision (reasons and any conditions) "
+                    "should be on file and open to inspection by this date: 5 business days after the vote.",
+            "rule": "RSA 676:3, II and RSA 91-A:2, II (business days: Monday to Friday, excluding national "
+                    "and state holidays).",
+            "if_late": "If they were filed later, RSA 677:2 allows a motion for rehearing to be amended within "
+                       "30 days after the date they were actually filed. Note the date you saw or received them.",
+        }
+    return out

@@ -11,7 +11,7 @@ from . import config
 
 REFERENCE = config.SERVER_DIR / "references" / "statutes.md"
 _URL = re.compile(r"https://[^\s)>\]]+")
-_KEY = re.compile(r"\b(\d{1,3}(?::\d{1,3}(?:-[a-z])?)?)\b")
+_KEY = re.compile(r"\b(\d{1,3}(?:-[a-z])?(?::\d{1,3}(?:-[a-z])?)?)\b", re.I)
 
 
 def _clean_url(u):
@@ -26,7 +26,7 @@ def sections():
         head, _, body = block.partition("\n")
         head = head[3:].strip()
         m = re.match(r"RSA\s+(.+?)\s+(?=[A-Z][a-z])", head + " X")
-        keys = _KEY.findall(m.group(1)) if m else []
+        keys = [k.lower() for k in _KEY.findall(m.group(1))] if m else []
         body = re.sub(r"(?m)^---\s*$", "", body).strip()
         checked = re.search(r"checked (\d{4}-\d{2}-\d{2})", body)
         urls = [_clean_url(u) for line in body.splitlines()

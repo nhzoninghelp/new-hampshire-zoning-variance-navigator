@@ -38,6 +38,30 @@ a citation tag), and the exhibit. Then a side note:
 Cover **every section in the hearing notice** (from ordinance-check), and use the correct
 numbers (from plan-review), never the ones the Board misunderstood.
 
+## Self-check before it goes to the Board
+
+Run this on the draft (and on a narrative someone else wrote, such as the engineer's, or the
+applicant's when a neighbor reviews it). Each problem found is a finding with the sentence it
+concerns:
+
+1. **Template text left in:** sentences about things this project doesn't involve (wildlife
+   habitat, aquifers, commercial traffic for a home addition), another property's name or
+   numbers, or a sentence that stops halfway. Boards notice, especially when it is read aloud.
+2. **Claims without facts:** "similar to others in the neighborhood", "will not affect values",
+   "in keeping with the character" with no table, photos, prior decisions or letters behind them.
+   Each such claim needs a fact or exhibit, or should go.
+3. **Hardship:** are the special conditions of this property named, and are both parts of the
+   test (A and B) answered, or the alternative test? An answer that only describes what the
+   owner wants is not a hardship argument.
+4. **Every section in the notice argued**, including the nonconforming-structure section, and any
+   footnote to the dimensional table that reduces the relief (front-yard averaging with abutting
+   lots, lots of record).
+5. **Definitions:** the ordinance's definition of the measure in question (what counts as lot
+   coverage or building area: roofed area, decks, porches) quoted and applied.
+6. **The key figures** (size increase, coverage before and after) the same as plan-review's
+   recomputation, with the method stated in one line the presenter can say aloud.
+7. **The plans described are the current ones** (dates match the plan set filed).
+
 ## Output
 
 `main/criteria` (Mode A) or the grounds section of `main/motion` (Mode B, via

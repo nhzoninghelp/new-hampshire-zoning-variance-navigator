@@ -1,6 +1,6 @@
 ---
 name: case-intake
-description: "Start or resume a New Hampshire Zoning Board of Adjustment case folder for a homeowner: asks whether the hearing is still ahead (review the filing) or a decision has been made (rehearing or appeal), gathers the documents and key dates, computes the filing deadlines, and sets up the case facts file, the to-do checklist and the folder. Use when someone says they have a ZBA hearing, a variance application, a denial, or wants help with a zoning board case in NH."
+description: "Start or resume a New Hampshire Zoning Board of Adjustment case folder for a homeowner or a neighbor: asks whether the hearing is still ahead (review the filing) or a decision has been made (rehearing or appeal), gathers the documents and key dates, computes the filing deadlines, and sets up the case facts file, the to-do checklist and the folder. Use when someone says they have a ZBA hearing, a variance application, a denial, or wants help with a zoning board case in NH."
 ---
 
 # Case intake: set up the case folder
@@ -9,7 +9,9 @@ Say once, at the start: *This helps you prepare; it is not legal advice. Have a 
 
 ## 1. Which situation?
 
-Ask one question: **has the Board already voted?**
+Ask first whether the user is the **applicant or owner**, or a **neighbor or abutter** following
+someone else's case. A neighbor goes to the application-review skill (it uses the same folder).
+For the applicant, ask one question: **has the Board already voted?**
 - **Mode A, before the first hearing:** the goal is a filing the Board can grant: correct
   numbers, every section addressed, neighborhood facts, support letters, a plan for the hearing.
 - **Mode B, after a decision:** the goal is a motion for rehearing (RSA 677:2) and, if that is
@@ -41,6 +43,22 @@ provides and pages on the town's own website.
 - Mode A: hearing date, the town's filing deadline for new material, and when abutter letters
   must be in.
 
+## 3a. Mode A: before filing
+
+Put a pre-filing list in `checklist`, each line with the town's own wording and source:
+
+- the application form, signed by the owner, and the owner's authorization if someone else
+  applies or presents (town-correspondence drafts it);
+- paper copies and the digital copy the town asks for (a missing digital copy can get a package
+  returned);
+- the abutter list and mailing labels, in the number of sets required, and the fees
+  (abutter-notice);
+- every ordinance section the project needs, so the notice lists them all (ordinance-check); a
+  section left out means the case is advertised again and heard a month later;
+- reviews by other boards that the property's location triggers (Conservation Commission for
+  wetland or shoreland overlays, a historic district commission), and when they meet;
+- plans that are current and match the narrative (plan-review).
+
 ## 4. Create the folder
 
 `case` with `mode`, `town`, `case_no`, `address`, `map_lot`, `district`, and facts such as
@@ -50,10 +68,12 @@ provides and pages on the town's own website.
 
 ## 5. Next steps to suggest
 
-- Both modes: go through variance-pitfalls, the ten problems that most often sink a request.
-- Mode A: ordinance-check, plan-review, property-history, precedent-research,
-  neighborhood-data, then criteria-builder, neighbor-outreach and hearing-prep.
+- Both modes: go through variance-pitfalls, the twelve problems that most often sink a request.
+- Mode A: ordinance-check, abutter-notice, plan-review, property-history, precedent-research,
+  neighborhood-data, then criteria-builder, neighbor-outreach and hearing-prep;
+  town-correspondence for the submission and any questions to the office.
 - Mode B: hearing-review first (what the Board relied on), then ordinance-check and
-  precedent-research for grounds, then after-decision.
+  precedent-research for grounds, then after-decision; town-correspondence to ask for the
+  written decision and minutes if they are not yet out.
 
 Write into the case folder using the package-builder skill's conventions: facts in `case` referred to as `{{fact:id}}`, every quote as a citation tag that can be checked (`check_quotes` for town records and statutes), side notes as `> [!NOTE]`, `[CONFIRM]` on anything not verified (and a line for it in `checklist`).
