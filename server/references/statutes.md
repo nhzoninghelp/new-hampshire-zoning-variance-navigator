@@ -326,7 +326,7 @@ Quotes:
   if it is received by the next business day."
 (OPD handbook IV-2 cites Trefethen v. Town of Derry, 164 N.H. 754 (2013), applying II to rehearing.)
 
-## RSA 672:3 Abutter (relevant: defines who may move for rehearing / appeal)
+## RSA 672:3 Abutter (who gets notice of the hearing, and who may move for rehearing)
 URL: https://gc.nh.gov/rsa/html/LXIV/672/672-3.htm  (checked 2026-12-11)
 Source: "1983, 447:1. 1986, 33:2. 2002, 216:1, eff. July 15, 2002. 2024, 130:3, eff. Sept. 1, 2024."
 Quote: "'Abutter' means any person whose property is located in New Hampshire and adjoins or is

@@ -19,7 +19,9 @@ appeared.
 ## 2. Motion for rehearing (`main/motion`)
 
 Quote RSA 677:2 and RSA 677:3, I with `get_nh_statute`: the motion must "set forth fully every ground",
-and **a ground not in the motion cannot be raised later in court**.
+and **a ground not in the motion cannot be raised later in court** unless the court allows it
+for good cause (quote the statute's own words, not this summary). Town handouts may predate the
+2024 change to who may file (RSA 677:2); go by the statute.
 
 **Expect the paper to be all the Board reads.** Many Boards decide a motion for rehearing at
 their next meeting, often in a few minutes and without hearing the person who filed it. A
@@ -40,7 +42,8 @@ the Board. Write for that reader.
      evidence that could not have been presented at the hearing (say why it could not);
    - **the Board's words first**, quoted from the written decision, minutes or video
      (`[[vid:]]` until minutes exist, then `[[rec:]]` with the page), then the rebuttal with the
-     record that shows otherwise;
+     record that shows otherwise. If no decision, minutes or transcript exists yet, leave a
+     `[CONFIRM]` placeholder; never paraphrase the Board;
    - **why it changes the outcome:** which criterion or rule the error decided. A wrong number
      that doesn't change the result is easily dismissed as "not significant"; show that it does;
    - what the Board should do (grant rehearing and decide on the correct figure, make the
@@ -78,7 +81,9 @@ Side notes on each ground: WHY / THE BOARD MAY SAY / YOUR ANSWER / CHECK.
 Checklist: the town's rehearing form and fee if any; the copies the office asks for; who must
 receive a copy; filing in person or how the town accepts it, by the deadline (**received**, not
 mailed). Some Rules of Procedure count the 30 days differently from the statute (for example
-from the next day the office is open): compute both and file by the earlier date. Keep proof of
+from the next day the office is open): compute both and file by the earlier date. If the
+Rules are a scan the tools can't read, ask the user to paste the rule, and until then use the
+statute date and mark it `[CONFIRM]`. Keep proof of
 the date received. When the minutes or written decision came late, note the dates
 (`deadline` gives the date they were due) for a possible amendment.
 

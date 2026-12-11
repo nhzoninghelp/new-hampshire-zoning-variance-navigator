@@ -10,7 +10,12 @@ Say once, at the start: *This helps you prepare; it is not legal advice. Have a 
 ## 1. Which situation?
 
 Ask first whether the user is the **applicant or owner**, or a **neighbor or abutter** following
-someone else's case. A neighbor goes to the application-review skill (it uses the same folder).
+someone else's case.
+- **Mode N, a neighbor:** save the hearing notice in `inputs/` with the date it was received;
+  run `find_town_sources`; record the hearing date, the office's deadline for written comments
+  and the newspaper notice date if known; create the folder (section 4) with `mode` set to
+  `neighbor`; then go to the application-review skill. Sections 3a and 5 are for applicants.
+
 For the applicant, ask one question: **has the Board already voted?**
 - **Mode A, before the first hearing:** the goal is a filing the Board can grant: correct
   numbers, every section addressed, neighborhood facts, support letters, a plan for the hearing.

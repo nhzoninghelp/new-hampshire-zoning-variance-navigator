@@ -75,6 +75,7 @@ def findings():
 # new web address" is refused (the check counts paths, at-sign ids and names with an ending), so
 # adding to this list means the update may need an appeal.
 KNOWN_ADDRESS_LIKE = {
+    'analysis/criteria-selfcheck',
     '.claude-plugin/icon.png',
     '/',
     '//github.com/nhzoninghelp/new-hampshire-zoning-variance-navigator',

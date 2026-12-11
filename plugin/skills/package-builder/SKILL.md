@@ -45,8 +45,9 @@ other file is Markdown.
   - `[[ex:C p.3]]` exhibit C, page 3 of that exhibit;
   - `[[rec:<url-or-file> p.4 "exact words"]]` a town record page with a quote (a record, never one
     of the package's own drafts or notes);
-  - `[[src:<source-id> p.12 "exact words"]]` an authority from the sources list. For a statute,
-    give the source the official address that `get_nh_statute` returns; no page is needed;
+  - `[[src:<source-id> p.12 "exact words"]]` an authority from the sources list: the tag holds the
+    source's id, and the sources list holds its address. For a statute, that address is the
+    official one `get_nh_statute` returns; no page is needed;
   - `[[vid:01:12:33 "exact words"]]` a hearing transcript time.
 - Side notes, beside the paragraph they explain, marked as not part of the filing:
   `> [!NOTE] WHY: ...` / `THE BOARD MAY SAY:` / `YOUR ANSWER:` / `CHECK:` / `UPDATE 2026-12-02:`.
@@ -66,7 +67,8 @@ paraphrase.
 ## Check before every export
 
 1. Collect every `rec` and `src` tag whose target is a town record or a statute address and send
-   them to `check_quotes` (up to 40 at a time: address, page, exact words).
+   them to `check_quotes` (up to 40 at a time, each with `url` (the address), `page` and
+   `quote` (the exact words)).
 2. Check the rest by reading: `rec` tags pointing at the user's own files (open the page and
    compare word for word), `ex` tags (the exhibit and page exist in the exhibit list), `vid` tags
    (the words are in the transcript within a few seconds of the time), and `{{fact:id}}` (the id

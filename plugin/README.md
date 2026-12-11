@@ -46,7 +46,7 @@ the town's own website.
 | Criteria builder     | The five variance criteria, argued from the verified facts                                   |
 | Neighbor outreach    | A plain explanation for abutters and an optional support letter                              |
 | Town correspondence  | Short messages to the land use office: one packet submission, questions, records requests, minutes corrections |
-| Application review   | For neighbors: review an application you were notified about and draft a comment letter     |
+| Application review   | For neighbors: review an application, draft a comment letter, and who may seek a rehearing  |
 | Hearing prep         | A timed outline and a one-page "correct the record" sheet                                    |
 | Hearing review       | What was said and relied on at the hearing, with times, and what may be grounds for rehearing |
 | After decision       | Deadlines, the motion for rehearing, the appeal options, and appeals of administrative decisions |

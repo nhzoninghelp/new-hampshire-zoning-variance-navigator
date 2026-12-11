@@ -42,7 +42,7 @@ numbers (from plan-review), never the ones the Board misunderstood.
 
 Run this on the draft (and on a narrative someone else wrote, such as the engineer's, or the
 applicant's when a neighbor reviews it). Each problem found is a finding with the sentence it
-concerns:
+concerns. Write them to `analysis/criteria-selfcheck`:
 
 1. **Template text left in:** sentences about things this project doesn't involve (wildlife
    habitat, aquifers, commercial traffic for a home addition), another property's name or
@@ -52,15 +52,22 @@ concerns:
    Each such claim needs a fact or exhibit, or should go.
 3. **Hardship:** are the special conditions of this property named, and are both parts of the
    test (A and B) answered, or the alternative test? An answer that only describes what the
-   owner wants is not a hardship argument.
-4. **Every section in the notice argued**, including the nonconforming-structure section, and any
+   owner wants is not a hardship argument. Phrases such as "the owner needs more room" or "the
+   owner bought the lot knowing" point to a personal or self-created situation; the answer should
+   rest on the land, not on the owner.
+4. **Public interest and spirit of the ordinance:** does the answer show the variance would not
+   alter the essential character of the neighborhood and would not threaten public health,
+   safety or welfare, with facts for each, rather than repeating the words of the test?
+5. **Every section in the notice argued**, including the nonconforming-structure section, and any
    footnote to the dimensional table that reduces the relief (front-yard averaging with abutting
    lots, lots of record).
-5. **Definitions:** the ordinance's definition of the measure in question (what counts as lot
-   coverage or building area: roofed area, decks, porches) quoted and applied.
-6. **The key figures** (size increase, coverage before and after) the same as plan-review's
+6. **Definitions:** the ordinance's definition of the measure in question (what counts as lot
+   coverage or building area: roofed area, decks, porches) quoted and applied. When the town
+   publishes its ordinance only on an outside page the tools can't read, ask the user to paste
+   the sections into `inputs/` and check against that.
+7. **The key figures** (size increase, coverage before and after) the same as plan-review's
    recomputation, with the method stated in one line the presenter can say aloud.
-7. **The plans described are the current ones** (dates match the plan set filed).
+8. **The plans described are the current ones** (dates match the plan set filed).
 
 ## Output
 

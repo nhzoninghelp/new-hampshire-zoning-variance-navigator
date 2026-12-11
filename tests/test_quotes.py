@@ -61,6 +61,23 @@ class Quotes(unittest.TestCase):
         res = service.check_quotes([{"url": url, "quote": sample}, {"url": url, "quote": "within 90 days"}])
         self.assertEqual([r["found"] for r in res["results"]], [True, False])
 
+    def test_statute_notes_are_not_statute_text(self):
+        url = statutes.find("677:3")["urls"][0]
+        res = service.check_quotes([
+            {"url": url, "quote": "no statutory requirement of a hearing on the motion itself"},
+            {"url": url, "quote": "set forth fully every ground upon which it is claimed"}])
+        self.assertEqual([r["found"] for r in res["results"]], [False, True])
+
+
+class ScannedPages(unittest.TestCase):
+    def test_warning_when_pages_have_no_text(self):
+        doc = {"url": "https://example.org/a.pdf", "fetched_at": "2031-01-01"}
+        r = service._doc_payload(doc, PAGES)
+        self.assertIn("1 of 3 pages", r["warning"])
+        self.assertTrue(r["pages"][2]["needs_image_read"])
+        self.assertNotIn("warning", service._doc_payload(doc, PAGES, {1, 2}))
+        self.assertIn("All pages", service._doc_payload(doc, PAGES, {3})["warning"])
+
 
 class Statutes(unittest.TestCase):
     def test_list_and_get(self):

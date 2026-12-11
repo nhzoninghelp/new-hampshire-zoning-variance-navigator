@@ -42,4 +42,10 @@ Say once, at the start: *This helps you prepare; it is not legal advice. Have a 
 8. **Continuance:** when to ask for one (new information, wrong notice, missing presenter),
    and that it is the Board's decision.
 
+**For a neighbor:** one turn only, usually about three minutes, in the part of the hearing for
+those in favor or opposed (quote the order from the Rules). Start with name, address and
+whether the user is an abutter. There is usually no rebuttal for the public, so every
+correction goes into that turn, and a requested condition takes the place of a closing. Bring
+copies of any exhibit referred to.
+
 Write into the case folder using the package-builder skill's conventions: facts in `case` referred to as `{{fact:id}}`, every quote as a citation tag that can be checked (`check_quotes` for town records and statutes), side notes as `> [!NOTE]`, `[CONFIRM]` on anything not verified (and a line for it in `checklist`).

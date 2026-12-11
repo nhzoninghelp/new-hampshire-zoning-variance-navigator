@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.2.1
+
+Fixes from a worked test of the new skills on invented cases.
+
+- Quote check: statute quotes are now checked only against the statute's own words, not the
+  reference notes around them.
+- Scanned documents: the text tool warns when pages have no text layer, and the quote check
+  counts every such page.
+- Abutter list: one notice per owner unless the town's form says per lot; co-owners at
+  different addresses on separate rows; owner-record date rules; association officers; label
+  line lengths.
+- Neighbors: a neighbor path in case intake; corner-touching lots and lots across a stream;
+  who may move for rehearing since the 2024 change to RSA 677:2; a neighbor's single turn at
+  the hearing; the user's own claims held to the same standard; records to request before a
+  hearing.
+- Criteria self-check: public interest and spirit of the ordinance, self-created hardship
+  wording, and a fallback when the ordinance can't be read by the tools.
+- Messages and rehearing motion: placeholders instead of paraphrase when no transcript or
+  decision exists yet, the records-request date counted by hand, signature blocks for letters.
+
 ## 0.2.0
 
 - Abutter list and mailing labels: who must be notified under RSA 672:3 and RSA 676:7

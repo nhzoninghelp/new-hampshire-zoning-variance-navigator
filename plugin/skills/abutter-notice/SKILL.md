@@ -19,6 +19,9 @@ Find the application packet (`find_town_sources`: forms and fees, or the user's 
   example adding lots within a set distance diagonally). **Use whichever is wider**, and note both;
 - how many sets of labels, which label size, and whether a printed list must go with them;
 - the fee per abutter (notice by verified mail) and the newspaper notice fee;
+- how fresh the owner records must be (some forms ask you to certify the assessing records as of
+  a date only a few days before filing) and whether the rules differ for residential and
+  commercial applications (some towns ask only commercial applicants for labels);
 - the number of paper copies of the application and whether a digital copy is required.
   A package missing any of these may be returned and is not "received", so the hearing date
   moves.
@@ -32,7 +35,9 @@ Quote RSA 672:3 and RSA 676:7, I(a) with `get_nh_statute`; RSA 21:53 defines ver
   street or stream; any lot between the projected points, or within 50 feet of one, is an
   abutter. Draw it on the town's map viewer or tax map; don't judge by eye from a street view.
 - **Shared ownership:** for a condominium or other association, the officers of the association
-  (RSA 672:3). For a manufactured housing park, the park owner and the tenants who own homes
+  (RSA 672:3). Assessing records usually show only the association's name: get the officers'
+  names and mailing address from the association or its management company, and mark the row
+  `[CONFIRM]` until you have them. For a manufactured housing park, the park owner and the tenants who own homes
   that adjoin or are across from the property.
 - **Holders of conservation, preservation or agricultural preservation restrictions** on the
   property (RSA 676:7, I(a)): check the deed and any recorded easements.
@@ -61,12 +66,13 @@ Check every row:
    or registered representative's mailing address as recorded.
 5. **Mailing address, not property address:** owners who live elsewhere get the notice at
    their mailing address.
-6. **Several owners of one lot:** one label per different mailing address; the same address
-   once, with all names as recorded.
+6. **Several owners of one lot:** one row (and one label) per different mailing address, marked
+   5a, 5b; owners at the same address share one row, with all names as recorded.
 7. **Town-owned and state-owned land, roads and water bodies:** include the town or the state
    agency when the lot is theirs; a public road itself is not an owner.
-8. **Duplicates:** one owner of several abutting lots usually gets one notice per lot; follow
-   the town's form.
+8. **Duplicates:** RSA 672:3 defines an abutter as a person, so one owner of several abutting
+   lots normally gets one notice. List every lot in the table, but print one label, unless the
+   town's form says one notice per lot.
 
 ## 4. Outputs
 
@@ -77,10 +83,14 @@ Check every row:
 - `letters/mailing-labels` as a Word file laid out for the label size the town names. If it
   names none, use the common sheet of 30 labels (3 across, 10 down, each 2.625 by 1 inch, on letter
   paper), and say so. One label per row of the table: name on the first line, care-of line if
-  any, street, then town, state and ZIP. Repeat the whole set as many times as the town asks,
+  any (for a trust, "care of" the trustee), street, then town, state and ZIP. Records often read
+  "LAST FIRST": print the name as the record has it unless the town's form asks otherwise. Keep
+  each line to about 30 characters and at most 5 lines, shortening only words like "Association"
+  to "Assn", so nothing is cut off; a label whose text does not fit is clipped without warning. Repeat the whole set as many times as the town asks,
   each set starting on a new sheet. Tell the user to print one test sheet on plain paper and
   hold it against a label sheet first.
-- Fees in `checklist`: number of notices times the fee per abutter, plus the other fees, with
+- Fees in `checklist`: number of notices (count them the way the town's form counts
+  abutters; if it is unclear, ask the land use office) times the fee per abutter, plus the other fees, with
   the source of each amount.
 
 ## 5. Check the notice that went out

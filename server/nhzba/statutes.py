@@ -32,8 +32,14 @@ def sections():
         urls = [_clean_url(u) for line in body.splitlines()
                 if re.match(r"(URL|Chapter index):", line) for u in _URL.findall(line)]
         out.append({"section": "RSA " + (m.group(1) if m else head), "title": head, "keys": keys,
-                    "urls": urls, "checked": checked.group(1) if checked else None, "text": body})
+                    "urls": urls, "checked": checked.group(1) if checked else None, "text": body,
+                    "quoted": quoted_words(body)})
     return out
+
+
+def quoted_words(text):
+    """Only the words in double quotation marks: the statute's own text, without the notes."""
+    return "\n\n|\n\n".join(re.findall(r'"([^"]*)"', text))
 
 
 def _key(s):

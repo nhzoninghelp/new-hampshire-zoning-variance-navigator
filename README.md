@@ -49,7 +49,9 @@ against its source.
 **For neighbors**
 
 - **Application review:** whether you were entitled to notice and got it, what is requested,
-  whether the numbers and the five criteria hold up, and a factual comment letter to the Board.
+  whether the numbers and the five criteria hold up, a factual comment letter to the Board, a
+  three-minute speaking outline, and who may move for rehearing after the vote (RSA 677:2).
+  Start with `/nhzba-neighbor-review`.
 
 **The package:** PDF and Word files, numbered by version, with a lettered exhibits packet.
 Every quote is checked against its source before export.

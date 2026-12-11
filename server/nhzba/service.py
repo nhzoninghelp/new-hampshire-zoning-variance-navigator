@@ -301,12 +301,18 @@ def get_meeting_document(town, meeting_date, kind):
 
 def _doc_payload(doc, pages, wanted=None):
     sel = [p for p in pages if not wanted or p["page"] in wanted]
-    return {
+    bare = [p["page"] for p in sel if len((p["text"] or "").strip()) < 40]
+    out = {
         "url": doc["url"], "title": doc.get("title"), "page_count": doc.get("page_count") or len(pages),
         "fetched": doc["fetched_at"],
         "pages": [{"page": p["page"], "text": p["text"],
-                   **({"needs_image_read": True} if len(p["text"].strip()) < 40 else {})} for p in sel],
+                   **({"needs_image_read": True} if p["page"] in bare else {})} for p in sel],
     }
+    if bare:
+        some = "All pages" if len(bare) == len(sel) else f"{len(bare)} of {len(sel)} pages"
+        out["warning"] = (f"{some} have no text layer (a scan). Read them with get_document_page, or ask "
+                          "the user to paste the words; don't quote a page you haven't read.")
+    return out
 
 
 def get_document_text(url, pages=None):
@@ -328,7 +334,7 @@ def check_quotes(quotes):
                 raise ValueError("no quoted words given")
             sec = statutes.by_url(url)
             if sec:
-                r["found"] = quotes_mod.on_page(words, sec["text"])
+                r["found"] = quotes_mod.on_page(words, sec["quoted"])
                 r["source"] = f"{sec['section']} (reference copy checked {sec['checked']})"
                 if not r["found"]:
                     r["note"] = "Not in the navigator's copy of this statute; compare with the official text."
@@ -349,8 +355,10 @@ def check_quotes(quotes):
                 r["note"] = f"Not on page {page}, but found on page(s) {', '.join(map(str, hits[:5]))}."
             elif not hits:
                 bare = [p["page"] for p in pages if len((p["text"] or "").strip()) < 40]
-                r["note"] = ("Not found in the text layer. " + (f"Page(s) {', '.join(map(str, bare[:8]))} have no text "
-                             "layer: look at the page image to check." if bare else "Copy the words exactly."))
+                listed = ", ".join(map(str, bare[:8])) + (f" and {len(bare) - 8} more" if len(bare) > 8 else "")
+                some = "No page has a" if len(bare) == len(pages) else f"Page(s) {listed} have no"
+                r["note"] = ("Not found in the text layer. " + (f"{some} text layer: look at the page image "
+                             "to check." if bare else "Copy the words exactly."))
             elif page is None:
                 r["found_on_pages"] = hits[:5]
         except (ValueError, LookupError, fetch.FetchError) as exc:
