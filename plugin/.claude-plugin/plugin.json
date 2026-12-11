@@ -1,0 +1,27 @@
+{
+  "name": "new-hampshire-zoning-variance-navigator",
+  "displayName": "New Hampshire Zoning Variance & ZBA Navigator",
+  "description": "New Hampshire zoning variance help for homeowners. Prepare for the Zoning Board of Adjustment (ZBA): check the engineer's plans, find the zoning ordinance sections and past ZBA decisions in your town, and draft a motion for rehearing after a denial. Windham, Nashua, Bedford, Portsmouth, Rye and Hanover. Not legal advice.",
+  "author": {
+    "name": "nhzoninghelp"
+  },
+  "license": "MIT",
+  "keywords": [
+    "zoning",
+    "zoning-variance",
+    "variance",
+    "zba",
+    "zoning-board-of-adjustment",
+    "new-hampshire",
+    "nh",
+    "rehearing",
+    "homeowners",
+    "land-use"
+  ],
+  "icon": ".claude-plugin/icon.png",
+  "repository": "https://github.com/nhzoninghelp/new-hampshire-zoning-variance-navigator",
+  "homepage": "https://nhzoninghelp.com",
+  "documentationUrl": "https://nhzoninghelp.com",
+  "supportUrl": "https://nhzoninghelp.com/contact",
+  "privacyPolicyUrl": "https://nhzoninghelp.com/privacy"
+}

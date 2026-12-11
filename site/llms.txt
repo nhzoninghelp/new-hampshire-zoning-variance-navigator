@@ -1,0 +1,22 @@
+# New Hampshire Zoning Variance & ZBA Navigator
+
+> Free help for New Hampshire homeowners with a zoning variance or a Zoning Board of Adjustment (ZBA) case: a plugin and read-only MCP connector for Claude. It checks the engineer's plans and the numbers in an application, finds the zoning ordinance sections a project touches and the ZBA's past decisions in the town (agendas and minutes), drafts the five variance criteria (RSA 674:33), neighbor letters and a hearing outline, and after a denial computes the rehearing deadline (RSA 677:2) and drafts the motion for rehearing. Every quote is checked against the record. Not legal advice. Published by nhzoninghelp.
+
+- Connector address (Streamable HTTP, no sign-in): https://mcp.nhzoninghelp.com/mcp
+- To add it in Claude: Settings, Connectors, add a custom connector with the address above; or add the plugin from the Claude directory.
+- Claude Code: `claude mcp add --transport http new-hampshire-zoning-variance-navigator https://mcp.nhzoninghelp.com/mcp`
+- Towns searched automatically: Windham, Nashua, Bedford, Portsmouth, Rye and Hanover; other New Hampshire towns work from the town's website and the user's documents.
+- It reads only public records from the towns' official websites, never files, sends or posts anything, and does not store request contents.
+- Sources: the towns' agendas, minutes, decisions, zoning ordinances and assessing records, and the New Hampshire statutes from the General Court's official site, each cited with its address.
+- Every page below is also available as Markdown at the linked address. The full text of all pages is in https://nhzoninghelp.com/llms-full.txt.
+
+## Pages
+
+- [New Hampshire Zoning Variance & ZBA Navigator](https://nhzoninghelp.com/index.md): Free help for New Hampshire homeowners with a zoning variance: check the engineer's plans, find the ordinance sections and past ZBA decisions in your town, prepare for the hearing, and draft a motion for rehearing after a denial. For Claude. Not legal advice.
+- [Privacy policy](https://nhzoninghelp.com/privacy.md): What the New Hampshire Zoning Variance & ZBA Navigator connector receives, keeps and sends: request contents are not stored, logs hold no content, and it contacts only the towns' official websites.
+- [Contact](https://nhzoninghelp.com/contact.md): Contact the New Hampshire Zoning Variance & ZBA Navigator project: questions, corrections to a town's sources, or a town you would like covered.
+
+## Optional
+
+- [Contact form](https://nhzoninghelp.com/contact)
+- [Source code (MIT)](https://github.com/nhzoninghelp/new-hampshire-zoning-variance-navigator)

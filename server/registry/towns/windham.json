@@ -1,0 +1,53 @@
+{
+ "id": "windham",
+ "name": "Windham",
+ "county": "Rockingham",
+ "last_verified": "2026-12-10",
+ "website": {
+  "url": "https://www.windhamnh.gov/",
+  "platform": "civicplus"
+ },
+ "zba_page": "https://www.windhamnh.gov/279/Zoning-Board-of-Adjustment",
+ "meetings": {
+  "adapter": "civicplus_agendacenter",
+  "base": "https://www.windhamnh.gov",
+  "category_id": 20,
+  "years": [
+   2014,
+   null
+  ],
+  "min_delay_s": 10,
+  "url": "https://www.windhamnh.gov/AgendaCenter/Zoning-Board-of-Adjustment-20",
+  "coverage_note": "Agenda Center from 2014. Minutes 2003-2013 are in a Document Center folder (older_minutes_url) whose listing robots.txt disallows; open it in a browser. Minutes are posted about 3 months after a meeting.",
+  "older_minutes_url": "https://www.windhamnh.gov/DocumentCenter/Index/182"
+ },
+ "ordinance": {
+  "adapter": "pdf_ordinance",
+  "url": "https://www.windhamnh.gov/DocumentCenter/View/14860/2026-Zoning-Ordinance-",
+  "edition": "2026 (last amended 2026-03-10)",
+  "dimensional_table": "Appendix A-1"
+ },
+ "rules_of_procedure": {
+  "url": "https://www.windhamnh.gov/DocumentCenter/View/377/Zoning-Board-Rules-of-Procedure",
+  "adopted": "2022-07-12"
+ },
+ "forms": {
+  "variance": "https://www.windhamnh.gov/DocumentCenter/View/18042",
+  "rehearing": "https://www.windhamnh.gov/DocumentCenter/View/18041",
+  "fees": "https://www.windhamnh.gov/DocumentCenter/View/18017"
+ },
+ "property_cards": {
+  "adapter": "manual",
+  "url": "https://www.axisgis.com/WindhamNH/",
+  "automation_note": "AxisGIS robots.txt allows only search engines, and the site uses reCAPTCHA."
+ },
+ "video": {
+  "platform": "castus",
+  "url": "https://cloud.castus.tv/vod/windham",
+  "automation": "link_only",
+  "older": "https://wctv.viebit.com/",
+  "title_format": "{month}-{day}-{year} Zoning Board Meeting",
+  "download": "Share, then Download Video",
+  "video_link_prefix": "https://cloud.castus.tv/vod/windham/video/"
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "id": "rye",
+ "name": "Rye",
+ "county": "Rockingham",
+ "last_verified": "2026-12-09",
+ "website": {
+  "url": "https://www.ryenh.gov",
+  "platform": "civicplus"
+ },
+ "zba_page": "https://www.ryenh.gov/767/Zoning-Board-of-Adjustment",
+ "meetings": {
+  "adapter": "civicplus_agendacenter",
+  "base": "https://www.ryenh.gov",
+  "category_id": 16,
+  "url": "https://www.ryenh.gov/AgendaCenter/Zoning-Board-of-Adjustment-16",
+  "years": [
+   2025,
+   null
+  ],
+  "min_delay_s": 10,
+  "coverage_note": "Agenda Center from 2025 (the site moved in 2025). Older notices and minutes are partly in the Document Center; ask the Planning and Zoning office for earlier records. Many minutes are scans without a text layer (8 of 13 in 2025), so decisions are often not found by search; read those pages as images (get_document_page)."
+ },
+ "ordinance": {
+  "adapter": "ecode360",
+  "url": "https://ecode360.com/RY3900",
+  "note": "Chapter 190, Zoning (link only)."
+ },
+ "rules_of_procedure": {
+  "adapter": "ecode360",
+  "url": "https://ecode360.com/RY3900",
+  "note": "Chapter 200, Board of Adjustment Rules of Procedure (link only)."
+ },
+ "forms": {
+  "applications": "https://www.ryenh.gov/770/Applying-to-the-Board-of-Adjustment"
+ },
+ "property_cards": {
+  "adapter": "vision",
+  "url": "https://gis.vgsi.com/ryenh/"
+ },
+ "gis": {
+  "adapter": "manual",
+  "url": "https://www.axisgis.com/RyeNH/"
+ },
+ "video": {
+  "platform": "townhallstreams",
+  "automation": "link_only"
+ },
+ "sources": [
+  {
+   "what": "robots.txt",
+   "url": "https://www.ryenh.gov/robots.txt",
+   "checked": "2026-12-09"
+  }
+ ]
+}

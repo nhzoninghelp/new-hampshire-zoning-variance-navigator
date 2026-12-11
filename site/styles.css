@@ -1,0 +1,464 @@
+:root {
+  --bg: #f9f7f0;
+  --surface: #ffffff;
+  --text: #22212a;
+  --muted: #5d5a66;
+  --border: #e4ddd0;
+  --accent: #0b6b3a;
+  --accent-text: #ffffff;
+  --code-bg: #f1ece2;
+  --band-a: #0a6b3a;
+  --band-b: #22222c;
+  --warn-bg: #fff4dc;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #16151b;
+    --surface: #1f1e26;
+    --text: #ecebf0;
+    --muted: #a7a4b2;
+    --border: #34323d;
+    --accent: #3fbf7f;
+    --accent-text: #0e1712;
+    --code-bg: #2a2833;
+    --warn-bg: #33291a;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font:
+    17px/1.6 system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+}
+.band {
+  height: 6px;
+  background: linear-gradient(to right, var(--band-a) 0 70%, var(--band-b) 70%);
+}
+header,
+main,
+footer {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-top: 28px;
+}
+header img {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+}
+header .name {
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+header .by {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+a {
+  color: var(--accent);
+}
+h1 {
+  font-size: 1.9rem;
+  line-height: 1.25;
+  margin: 28px 0 12px;
+}
+h2 {
+  font-size: 1.3rem;
+  margin: 36px 0 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+h3 {
+  font-size: 1.05rem;
+  margin: 24px 0 8px;
+}
+.lead {
+  font-size: 1.1rem;
+  color: var(--muted);
+}
+code {
+  background: var(--code-bg);
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-size: 0.92em;
+  overflow-wrap: anywhere;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin: 14px 0;
+}
+.note {
+  background: var(--warn-bg);
+  border-radius: 10px;
+  padding: 12px 16px;
+}
+ol,
+ul {
+  padding-left: 1.3em;
+}
+li {
+  margin: 4px 0;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+th,
+td {
+  text-align: left;
+  vertical-align: top;
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--border);
+}
+.url {
+  display: block;
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  background: var(--code-bg);
+  padding: 10px 12px;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+footer {
+  margin-top: 48px;
+  padding-bottom: 40px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+header .name a {
+  color: inherit;
+  text-decoration: none;
+}
+/* Site navigation: same on every page; sticky; on narrow screens it scrolls sideways. */
+nav.site {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  margin-top: 16px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+nav.site .inner {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 10px 16px;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+nav.site .inner::-webkit-scrollbar {
+  display: none;
+}
+nav.site a {
+  flex: none;
+  padding: 6px 13px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.92rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+nav.site a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+nav.site a[aria-current='page'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+h2,
+h3 {
+  scroll-margin-top: 70px;
+}
+
+/* Cards (contact form, result pages) */
+.card {
+  margin: 22px 0;
+  padding: 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+.card.result h1 {
+  margin-top: 0;
+}
+
+/* Contact form */
+form.contact .field {
+  margin: 0 0 20px;
+  padding: 0;
+  border: 0;
+}
+form.contact legend,
+form.contact .field > label {
+  display: block;
+  margin-bottom: 8px;
+  padding: 0;
+  font-weight: 600;
+}
+form.contact .optional {
+  font-weight: 400;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+form.contact .topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+form.contact .topics input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+form.contact .topics label {
+  padding: 8px 15px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg);
+  cursor: pointer;
+}
+form.contact .topics input:checked + label {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+form.contact .topics input:focus-visible + label {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+form.contact input[type='email'],
+form.contact textarea {
+  width: 100%;
+  padding: 11px 13px;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+form.contact textarea {
+  resize: vertical;
+  min-height: 150px;
+}
+form.contact input[type='email']:focus,
+form.contact textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+form.contact ::placeholder {
+  color: var(--muted);
+  opacity: 0.8;
+}
+form.contact .hint {
+  margin: 6px 0 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+form.contact .trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+form.contact .cf-turnstile {
+  margin: 4px 0 18px;
+  min-height: 65px;
+}
+form.contact button {
+  padding: 12px 26px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--accent-text);
+  background: var(--accent);
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+}
+form.contact button:hover {
+  filter: brightness(1.08);
+}
+form.contact button:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+@media (max-width: 560px) {
+  .card {
+    padding: 18px 16px;
+  }
+  form.contact button {
+    width: 100%;
+  }
+}
+
+/* Add to Claude */
+.card.add .add-lead {
+  margin-top: 0;
+  font-weight: 600;
+}
+.copy-row {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+  margin: 12px 0;
+}
+.copy-row .url {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+.btn {
+  display: inline-block;
+  padding: 10px 16px;
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.btn:hover {
+  border-color: var(--accent);
+}
+.btn-primary {
+  color: var(--accent-text);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.btn-primary:hover {
+  filter: brightness(1.08);
+}
+.steps {
+  margin: 18px 0 10px;
+  padding-left: 22px;
+}
+.steps li {
+  margin: 6px 0;
+}
+details.more {
+  margin-top: 14px;
+}
+details.more summary {
+  cursor: pointer;
+  color: var(--accent);
+}
+@media (max-width: 560px) {
+  .copy-row {
+    flex-direction: column;
+  }
+  .card.add .btn-primary {
+    display: block;
+    text-align: center;
+  }
+}
+
+/* Shown only on touch screens up to tablet width */
+.phone-note {
+  display: none;
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--warn-bg);
+  font-size: 0.95rem;
+}
+@media (max-width: 900px) and (pointer: coarse) {
+  .phone-note {
+    display: block;
+  }
+}
+/* Language switch: top right of the header. */
+header .lang {
+  margin-left: auto;
+  align-self: center;
+  padding: 5px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text);
+  font-size: 0.88rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+header .lang:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+/* Questions and answers. */
+.faq h3 {
+  margin-top: 20px;
+}
+.faq p {
+  margin-top: 4px;
+}
+/* Guides. */
+.crumbs {
+  margin: 24px 0 0;
+  font-size: 0.92rem;
+}
+h2.plain {
+  border-top: 0;
+  margin-top: 4px;
+  padding-top: 0;
+}
+.updated {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+ul.sources {
+  font-size: 0.92rem;
+  overflow-wrap: anywhere;
+}
+ul.guides {
+  list-style: none;
+  padding-left: 0;
+}
+ul.guides li {
+  margin: 16px 0;
+}
+/* Wider screens: show every menu button, wrapping to a second line if needed, instead of the
+   sideways scroll used on phones. */
+@media (min-width: 640px) {
+  nav.site .inner {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    gap: 5px;
+  }
+  nav.site a {
+    padding: 5px 10px;
+    font-size: 0.87rem;
+  }
+}

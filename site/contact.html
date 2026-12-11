@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contact · New Hampshire Zoning Variance &amp; ZBA Navigator</title>
+    <meta name="description" content="Contact the New Hampshire Zoning Variance &amp; ZBA Navigator project: questions, corrections to a town&#39;s sources, or a town you would like covered." />
+    <link rel="canonical" href="https://nhzoninghelp.com/contact" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="New Hampshire Zoning Variance &amp; ZBA Navigator" />
+    <meta property="og:url" content="https://nhzoninghelp.com/contact" />
+    <meta property="og:title" content="Contact · New Hampshire Zoning Variance &amp; ZBA Navigator" />
+    <meta property="og:description" content="Contact the New Hampshire Zoning Variance &amp; ZBA Navigator project: questions, corrections to a town&#39;s sources, or a town you would like covered." />
+    <meta property="og:image" content="https://nhzoninghelp.com/og.png" />
+    <link rel="alternate" type="text/markdown" href="https://nhzoninghelp.com/contact.md" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/styles.css?v=1" />
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+    <script src="/contact.js" defer></script>
+  </head>
+  <body>
+    <div class="band"></div>
+    <header>
+      <img src="/icon-192.png" alt="" width="48" height="48" />
+      <div>
+        <div class="name"><a href="/">New Hampshire Zoning Variance &amp; ZBA Navigator</a></div>
+        <div class="by">by nhzoninghelp</div>
+      </div>
+    </header>
+    <nav class="site" aria-label="Site">
+      <div class="inner">
+        <a href="/">Home</a>
+        <a href="/#add">Add to Claude</a>
+        <a href="/#ask">What to ask</a>
+        <a href="/#faq">FAQ</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/contact" aria-current="page">Contact</a>
+      </div>
+    </nav>
+    <main>
+      <h1>Contact</h1>
+      <p class="lead">
+        A question, a town source that needs correcting, a town you would like covered, or a
+        thank-you: write here.
+      </p>
+      <div class="card">
+        <form class="contact" method="post" action="/api/contact">
+          <fieldset class="field">
+            <legend>What is it about?</legend>
+            <div class="topics">
+              <input type="radio" id="t-question" name="topic" value="question" checked />
+              <label for="t-question">A question</label>
+              <input type="radio" id="t-correction" name="topic" value="correction" />
+              <label for="t-correction">Something to correct</label>
+              <input type="radio" id="t-thanks" name="topic" value="thanks" />
+              <label for="t-thanks">Thank you</label>
+              <input type="radio" id="t-other" name="topic" value="other" />
+              <label for="t-other">Something else</label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="message">Your message</label>
+            <textarea
+              id="message"
+              name="message"
+              rows="7"
+              maxlength="5000"
+              required
+              placeholder="Write here. If it is about a town, say which one."
+            ></textarea>
+            <p class="hint">
+              Please leave out details of your case you would not want to share: the town is usually
+              enough. This project cannot give legal advice.
+            </p>
+          </div>
+
+          <div class="field">
+            <label for="reply"
+              >Your e-mail <span class="optional">(optional, only if you want a reply)</span></label
+            >
+            <input
+              id="reply"
+              name="reply"
+              type="email"
+              maxlength="254"
+              autocomplete="email"
+              placeholder="name@example.com"
+            />
+          </div>
+
+          <div class="trap" aria-hidden="true" hidden>
+            <label for="website">Leave this empty</label>
+            <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div
+            class="cf-turnstile"
+            data-sitekey="0x4AAAAAAGqMDoHQIKLWvKYk"
+            data-action="contact"
+          ></div>
+
+          <button type="submit">Send message</button>
+        </form>
+      </div>
+      <p class="note">
+        Your message is sent by e-mail to the person who runs this project and is not stored on any
+        server. Cloudflare Turnstile checks that the form is sent by a person, not a bot. Messages
+        are kept only as long as needed to reply and are never published without your permission.
+        See the <a href="/privacy">privacy policy</a>. Problems with the code can also be reported
+        on
+        <a href="https://github.com/nhzoninghelp/new-hampshire-zoning-variance-navigator/issues">GitHub</a>.
+      </p>
+    </main>
+    <footer>
+      nhzoninghelp · <a href="/privacy">Privacy policy</a> · <a href="/contact">Contact</a> ·
+      <a href="https://github.com/nhzoninghelp/new-hampshire-zoning-variance-navigator">Source code</a>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,91 @@
+{
+ "id": "hanover",
+ "name": "Hanover",
+ "county": "Grafton",
+ "last_verified": "2026-12-09",
+ "website": {
+  "url": "https://www.hanovernh.org",
+  "platform": "civicplus"
+ },
+ "zba_page": "https://www.hanovernh.org/444/Zoning-Board-of-Adjustment",
+ "meetings": {
+  "adapter": "civicplus_agendacenter",
+  "base": "https://www.hanovernh.org",
+  "category_id": 4,
+  "url": "https://www.hanovernh.org/AgendaCenter/Zoning-Board-of-Adjustment-4",
+  "years": [
+   2019,
+   null
+  ],
+  "min_delay_s": 10,
+  "coverage_note": "Agenda Center from 2019. Written decisions by year (2003 to 2025) are in Document Center folders: see other_archives. Some agendas are scans without a text layer, so their cases are not found by search; open those pages as images (get_document_page).",
+  "archives": [
+   {
+    "adapter": "civicplus_documentcenter",
+    "years": [
+     2003,
+     2025
+    ],
+    "url": "https://www.hanovernh.org/881/Past-Decisions",
+    "note": "Past Decisions: one Document Center folder per year.",
+    "folders": {
+     "2025": "https://www.hanovernh.org/DocumentCenter/Index/500",
+     "2024": "https://www.hanovernh.org/DocumentCenter/Index/442",
+     "2023": "https://www.hanovernh.org/DocumentCenter/Index/443",
+     "2022": "https://www.hanovernh.org/DocumentCenter/Index/444",
+     "2021": "https://www.hanovernh.org/DocumentCenter/Index/470",
+     "2020": "https://www.hanovernh.org/DocumentCenter/Index/478",
+     "2019": "https://www.hanovernh.org/DocumentCenter/Index/476",
+     "2018": "https://www.hanovernh.org/DocumentCenter/Index/480",
+     "2017": "https://www.hanovernh.org/DocumentCenter/Index/484",
+     "2016": "https://www.hanovernh.org/DocumentCenter/Index/489",
+     "2015": "https://www.hanovernh.org/DocumentCenter/Index/491",
+     "2014": "https://www.hanovernh.org/DocumentCenter/Index/492",
+     "2013": "https://www.hanovernh.org/DocumentCenter/Index/528",
+     "2012": "https://www.hanovernh.org/DocumentCenter/Index/530",
+     "2011": "https://www.hanovernh.org/DocumentCenter/Index/531",
+     "2010": "https://www.hanovernh.org/DocumentCenter/Index/532",
+     "2009": "https://www.hanovernh.org/DocumentCenter/Index/533",
+     "2008": "https://www.hanovernh.org/DocumentCenter/Index/534",
+     "2007": "https://www.hanovernh.org/DocumentCenter/Index/535",
+     "2006": "https://www.hanovernh.org/DocumentCenter/Index/536",
+     "2005": "https://www.hanovernh.org/DocumentCenter/Index/537",
+     "2004": "https://www.hanovernh.org/DocumentCenter/Index/538",
+     "2003": "https://www.hanovernh.org/DocumentCenter/Index/539"
+    }
+   }
+  ]
+ },
+ "ordinance": {
+  "adapter": "pdf_ordinance",
+  "url": "https://www.hanovernh.org/DocumentCenter/View/9662/Zoning-Ordinance-2026-PDF",
+  "edition": "2026"
+ },
+ "rules_of_procedure": {
+  "url": "https://www.hanovernh.org/DocumentCenter/View/6114/ZBA-Bylaws-2024",
+  "adopted": "2024"
+ },
+ "forms": {
+  "applications": "https://www.hanovernh.org/261/APPLICATIONS",
+  "meeting_instructions": "https://www.hanovernh.org/DocumentCenter/View/6115/Meeting-Instructions-for-Applicants"
+ },
+ "property_cards": {
+  "adapter": "manual",
+  "url": "https://www.axisgis.com/HanoverNH/",
+  "automation_note": "AxisGIS robots.txt allows only search engines."
+ },
+ "video": {
+  "platform": "youtube",
+  "automation": "link_only"
+ },
+ "notes": [
+  "Applications are filed on paper (the applications page says so)."
+ ],
+ "sources": [
+  {
+   "what": "robots.txt",
+   "url": "https://www.hanovernh.org/robots.txt",
+   "checked": "2026-12-09"
+  }
+ ]
+}

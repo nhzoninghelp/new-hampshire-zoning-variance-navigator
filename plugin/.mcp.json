@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "new-hampshire-zoning-variance-navigator": {
+      "type": "http",
+      "url": "https://mcp.nhzoninghelp.com/mcp"
+    }
+  }
+}

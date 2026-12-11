@@ -1,0 +1,11 @@
+# systemd user timer: nightly; a missed run is done at the next boot.
+[Unit]
+Description=Nightly update of the NH Zoning Variance & ZBA Navigator connector
+
+[Timer]
+OnCalendar=*-*-* 02:40
+RandomizedDelaySec=30min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

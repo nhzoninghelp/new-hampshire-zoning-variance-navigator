@@ -1,0 +1,67 @@
+{
+ "id": "nashua",
+ "name": "Nashua",
+ "county": "Hillsborough",
+ "last_verified": "2026-12-09",
+ "website": {
+  "url": "https://www.nashuanh.gov",
+  "platform": "civicplus"
+ },
+ "zba_page": "https://www.nashuanh.gov/616/Zoning-Board",
+ "meetings": {
+  "adapter": "civicplus_agendacenter",
+  "base": "https://www.nashuanh.gov",
+  "category_id": 5,
+  "url": "https://www.nashuanh.gov/AgendaCenter/Zoning-Board-of-Adjustment-5",
+  "years": [
+   2010,
+   2025
+  ],
+  "min_delay_s": 10,
+  "coverage_note": "Agenda Center from 2010 to early 2025. Later meetings are on the CivicClerk portal: see other_archives.",
+  "archives": [
+   {
+    "adapter": "civicclerk",
+    "years": [
+     2025,
+     null
+    ],
+    "url": "https://nashuanh.portal.civicclerk.com/?category_id=77",
+    "note": "Meetings from 2025 on."
+   }
+  ]
+ },
+ "ordinance": {
+  "adapter": "ecode360",
+  "url": "https://ecode360.com/NA2698",
+  "note": "Chapter 190, Land Use Code (link only)."
+ },
+ "rules_of_procedure": {
+  "url": "https://www.nashuanh.gov/DocumentCenter/View/31929/2025-ZBA-Bylaws-Draft-Edits",
+  "note": "Posted as draft edits (2025); ask the Planning Department for the adopted version."
+ },
+ "forms": {
+  "variance": "https://www.nashuanh.gov/DocumentCenter/View/2663/Variance-Application-PDF"
+ },
+ "property_cards": {
+  "adapter": "manual",
+  "url": "https://assessing.nashuanh.gov/default.asp",
+  "automation_note": "Patriot Properties assessing site; not read automatically in this version."
+ },
+ "video": {
+  "platform": "youtube",
+  "automation": "link_only"
+ },
+ "sources": [
+  {
+   "what": "robots.txt",
+   "url": "https://www.nashuanh.gov/robots.txt",
+   "checked": "2026-12-09"
+  },
+  {
+   "what": "robots.txt (CivicClerk)",
+   "url": "https://nashuanh.api.civicclerk.com/robots.txt",
+   "checked": "2026-12-09"
+  }
+ ]
+}

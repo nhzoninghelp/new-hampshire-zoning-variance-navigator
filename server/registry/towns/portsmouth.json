@@ -1,0 +1,62 @@
+{
+ "id": "portsmouth",
+ "name": "Portsmouth",
+ "county": "Rockingham",
+ "last_verified": "2026-12-09",
+ "website": {
+  "url": "https://www.portsmouthnh.gov",
+  "platform": "drupal"
+ },
+ "zba_page": "https://www.portsmouthnh.gov/planportsmouth/zoning-board-adjustment",
+ "meetings": {
+  "adapter": "file_listing",
+  "url": "https://www.portsmouthnh.gov/planportsmouth/zoning-board-adjustment/zoning-board-adjustment-archived-meetings-and-material",
+  "pager": "?page={n}",
+  "max_pages": 20,
+  "years": [
+   2017,
+   null
+  ],
+  "min_delay_s": 5,
+  "kinds": {
+   "letters of decision": "decision",
+   "action sheet": "decision",
+   "minutes": "minutes",
+   "revised agenda": "agenda",
+   "agenda": "agenda",
+   "packet": "packet",
+   "legal notice": "notice",
+   "staff memo": "memo"
+  },
+  "coverage_note": "The archived-meetings list runs from about 2017; 2009 to 2016 files are on the city's archived website (files.portsmouthnh.gov/calendar/2016/index.htm). Letters of decision and action sheets are listed as kind 'decision'."
+ },
+ "ordinance": {
+  "adapter": "pdf_ordinance",
+  "url": "https://files.portsmouthnh.gov/files/planning/ZoningOrd.pdf",
+  "edition": "as amended through 2026-10-26 (cover page, read 2026-12-09)",
+  "note": "The same address always holds the current edition; check the cover date each time."
+ },
+ "rules_of_procedure": {
+  "url": "https://files.portsmouthnh.gov/agendas/2025/BOA/03-18-2025%20Meeting/BOA_Rules_Regs_Revised_Draft_031825.pdf",
+  "note": "A 2025 revised draft; confirm the version in force with the Planning Department."
+ },
+ "forms": {
+  "instructions": "https://www.portsmouthnh.gov/planportsmouth/variance-or-special-exception-application-instructions"
+ },
+ "property_cards": {
+  "adapter": "vision",
+  "url": "https://gis.vgsi.com/portsmouthnh/"
+ },
+ "video": {
+  "platform": "youtube",
+  "automation": "link_only",
+  "note": "Each meeting in the archived list links its YouTube video."
+ },
+ "sources": [
+  {
+   "what": "robots.txt",
+   "url": "https://www.portsmouthnh.gov/robots.txt",
+   "checked": "2026-12-09"
+  }
+ ]
+}

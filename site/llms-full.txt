@@ -1,0 +1,172 @@
+# New Hampshire Zoning Variance & ZBA Navigator
+
+> Free help for New Hampshire homeowners with a zoning variance or a Zoning Board of Adjustment (ZBA) case: a plugin and read-only MCP connector for Claude. It checks the engineer's plans and the numbers in an application, finds the zoning ordinance sections a project touches and the ZBA's past decisions in the town (agendas and minutes), drafts the five variance criteria (RSA 674:33), neighbor letters and a hearing outline, and after a denial computes the rehearing deadline (RSA 677:2) and drafts the motion for rehearing. Every quote is checked against the record. Not legal advice. Published by nhzoninghelp.
+
+- Connector address (Streamable HTTP, no sign-in): https://mcp.nhzoninghelp.com/mcp
+- To add it in Claude: Settings, Connectors, add a custom connector with the address above; or add the plugin from the Claude directory.
+- Claude Code: `claude mcp add --transport http new-hampshire-zoning-variance-navigator https://mcp.nhzoninghelp.com/mcp`
+- Towns searched automatically: Windham, Nashua, Bedford, Portsmouth, Rye and Hanover; other New Hampshire towns work from the town's website and the user's documents.
+- It reads only public records from the towns' official websites, never files, sends or posts anything, and does not store request contents.
+- Sources: the towns' agendas, minutes, decisions, zoning ordinances and assessing records, and the New Hampshire statutes from the General Court's official site, each cited with its address.
+- Every page below is also available as Markdown at the linked address. The full text of all pages is in https://nhzoninghelp.com/llms-full.txt.
+
+---
+
+<!-- https://nhzoninghelp.com/ -->
+
+# Help with a zoning variance in New Hampshire
+
+Free help for homeowners with a Zoning Board of Adjustment (ZBA) case, inside Claude. Before the hearing it checks the engineer's plans and the numbers in your application, finds every zoning ordinance section the project touches and the ZBA's past decisions on your street, and drafts the five-criteria argument, neighbor letters and a hearing outline. After a denial it reviews what the Board relied on, computes the rehearing deadline and drafts the motion for rehearing. Every quote is checked against the record.
+
+Not legal advice. Have a New Hampshire land-use attorney review anything before it is filed. Nothing is filed, sent or posted for you.
+
+## Add it to Claude
+
+Easiest: add the plugin from the Claude directory. It brings the connector together with the skills for each step of a ZBA case, and works in Claude chat, Cowork and Claude Code.
+
+[Open it in the Claude directory ↗](https://claude.ai/directory/new-hampshire-zoning-variance-navigator)
+
+### Or add only the connector, by hand
+
+Skip this if you added the plugin: it already includes the connector, and adding it twice gives Claude two copies of every tool.
+
+`https://mcp.nhzoninghelp.com/mcp`
+
+[Open Claude's connector settings ↗](https://claude.ai/customize/connectors)
+
+1. Click **+ Add**, then **Add custom connector**.
+2. Name: `NH Zoning Variance Navigator`. Paste the address in the URL field.
+3. Choose **No sign-in** (if asked), then **Add**. Done.
+
+**Using Claude Code?**
+
+`claude mcp add --transport http new-hampshire-zoning-variance-navigator https://mcp.nhzoninghelp.com/mcp`
+
+## What to ask
+
+- "I have a ZBA hearing in Windham next month for a garage addition. Help me get ready."
+- "What has the Nashua ZBA decided on Elm Street in the last ten years?"
+- "Check my engineer's plan set: is the lot coverage right?"
+- "Which sections of the Bedford zoning ordinance does a 12-foot side setback touch?"
+- "How big are the houses on my street, compared with what I want to build?"
+- "The Board denied my variance on March 3. When is the rehearing deadline, and what should the motion say?"
+
+## What it does
+
+### Before the hearing
+
+- **Plan review:** recomputes lot area, setbacks, building coverage and the net new footprint from the plans, and lists what is wrong, missing or unclear, with polite questions for your engineer.
+- **Ordinance check:** every section of the current ordinance the project touches, and whether the relief requested and noticed matches the relief needed.
+- **Past ZBA decisions:** earlier cases on your street, nearby or under the same sections, with the decision, the vote and the words of the motion from the minutes, including denials.
+- **Neighborhood data:** nearby lot sizes and building footprints from the assessor's records, with your proposal placed among them.
+- **The five variance criteria** (RSA 674:33) argued from the verified facts, a plain letter for abutters, and a timed hearing outline.
+
+### After a decision
+
+- **Hearing review:** what members said and relied on, with times from the video, wrong facts that entered the record, and findings made or missing.
+- **Deadlines:** the 30-day rehearing deadline (RSA 677:2) from the vote date, and the deadlines for the superior court or the Housing Appeals Board.
+- **Motion for rehearing:** a draft that sets out every ground, because grounds left out of the motion cannot be raised on appeal.
+
+**The package:** Word and PDF files numbered by version, a lettered exhibits packet, and a check of every quote against the town's record before each export.
+
+## Towns
+
+Agendas and minutes are searched automatically for these towns; the connector reads each town's latest records every night.
+
+| Town | Meetings online from | Property cards |
+| --- | --- | --- |
+| Bedford | 2007 | read automatically |
+| Hanover | 2019 | steps to open them yourself |
+| Nashua | 2010 | steps to open them yourself |
+| Portsmouth | 2017 | read automatically |
+| Rye | 2025 | read automatically |
+| Windham | 2014 (older minutes linked) | steps to open them yourself |
+
+Any other New Hampshire town works from its own website and the documents you share. Meeting videos are never downloaded: Claude tells you where the recording is, and you paste its address into the chat.
+
+## Questions
+
+### Is this legal advice?
+
+No. It helps you prepare: it checks numbers, finds records and drafts documents. Have a New Hampshire land-use attorney review anything before it is filed.
+
+### How long do I have to ask for a rehearing after a ZBA denial?
+
+RSA 677:2 gives 30 days from the Board's vote, not from the date the notice was mailed. The navigator computes the date and quotes the rule; confirm it with an attorney.
+
+### Does it see my documents?
+
+Your plans, application and letters are read by Claude in your conversation. They are never sent to the connector, which reads only public records from the towns' websites. See the [privacy policy](https://nhzoninghelp.com/privacy).
+
+### Does it send or file anything?
+
+No. Nothing is filed, sent or posted for you.
+
+### What does it cost?
+
+Nothing. It is free and open source (MIT). You need a Claude account; the plugin and the connector ask for no other account or sign-in.
+
+---
+
+<!-- https://nhzoninghelp.com/privacy -->
+
+# Privacy policy
+
+New Hampshire Zoning Variance & ZBA Navigator is free and asks for no account, no sign-in and no payment. It has no analytics and no telemetry. It can be used in two ways: the plugin with its hosted connector, or the same code run on your own computer.
+
+## The plugin and its hosted connector
+
+The plugin is text only: instructions for Claude, written in Markdown. Nothing in it runs on your computer.
+
+**What the connector receives.** Only what Claude sends in a tool call: a town, dates, a street or ordinance section, the address of a document on a town's website, quotes to check against a public record, or, to look up a property card, an address or a map and lot. Your own files (plans, applications, letters, transcripts) are read by Claude in your conversation and are never sent to the connector, which refuses file paths and addresses outside the towns' official sources.
+
+**What it keeps.** Request contents are used only to produce that answer and are not stored: not in a database, files or logs. The logs record, for each request, the time, the method, the tool name, the result code and how long it took, and nothing else. They are kept for at most 30 days. Network addresses are used only for rate limiting, held in memory for at most one hour, and never logged. The connector does keep a copy of the public records it reads from the towns' websites (agendas, minutes, decisions, ordinances, and the property cards looked up), so that later questions can be answered without reading them again. It keeps no record of who asked for them or of the questions asked.
+
+**What it sends.** Nothing is shared with third parties. The only outgoing requests are to the towns' official websites and the services they use to publish records, described below. A property card lookup sends the address or map and lot you asked about to the town's assessing service, the same request its search box makes.
+
+**Hosting.** The server runs on a machine operated by this project. Requests reach it only through Cloudflare (a Cloudflare Tunnel; no port is open to the internet), so Cloudflare carries them and may keep its own technical records under the [Cloudflare privacy policy](https://www.cloudflare.com/privacypolicy/). Such records are used only to diagnose problems.
+
+What you type into Claude and the documents Claude reads for you are handled by Claude under Anthropic's terms and your account settings, as with any conversation.
+
+## Running it on your own computer
+
+Everything stays on your computer, with no server in between:
+
+- **Your case folder:** your documents, the notes and the exported package, in the folder you choose.
+- **The data folder:** a cache of the public documents read (PDF files, their text and a search index), page images rendered, and, if you install them, the optional reading tools and speech model. By default `~/.new-hampshire-zoning-variance-navigator`. Delete it at any time; it is rebuilt as needed.
+- **Recordings and transcripts:** transcription runs on your computer. Recordings are never uploaded.
+
+Only if you agree to install the optional tools does it contact the Python Package Index (pypi.org), for the reading and transcription packages, and huggingface.co, once, for the speech model.
+
+## What both contact, and how
+
+Only to read public records:
+
+- the town's official website and the services it uses to publish agendas, minutes, the zoning ordinance and assessing records (for example a city file server or Vision Government Solutions);
+- robots.txt on each of those sites.
+
+Each request identifies itself as `new-hampshire-zoning-variance-navigator/<version> (+https://github.com/nhzoninghelp/new-hampshire-zoning-variance-navigator)`. It honours robots.txt, waits at least one second between requests to the same site (longer when a site asks), and never signs in, solves CAPTCHAs or downloads video. Where a site does not allow automated reading, you get the site's address and steps instead.
+
+The requests contain only what is needed to read a public page: the page's address, the year of an agenda archive being listed (the same request the site's year menu makes), or the property address being looked up in the assessor's database. Nothing else about you or your case is sent.
+
+## The information pages
+
+The pages at `nhzoninghelp.com` use no cookies and no tracking. They use Cloudflare Web Analytics, which counts page views without cookies or other stored identifiers: which page was viewed, the referring site, the country, the type of browser and device, and page load times. It does not build profiles of visitors. The connector itself has no analytics script.
+
+## The contact form
+
+If you use the contact form at [https://nhzoninghelp.com/contact](https://nhzoninghelp.com/contact), your message, the topic you choose and, if you give it, your e-mail address are sent by e-mail to the person who runs this project. They are not stored on any server or written to any log. Messages are kept in that mailbox only as long as needed to reply, and are never published or shared without your permission. Cloudflare Turnstile checks that the form is sent by a person, not a bot; it processes information about your browser and connection for that purpose under the [Cloudflare privacy policy](https://www.cloudflare.com/privacypolicy/).
+
+## Changes and contact
+
+Changes to this policy are published on this page with a new date. Last changed: 2026-12-10. For privacy questions, use the contact form at [https://nhzoninghelp.com/contact](https://nhzoninghelp.com/contact) or write to [info@nhzoninghelp.com](mailto:info@nhzoninghelp.com).
+
+---
+
+<!-- https://nhzoninghelp.com/contact -->
+
+# Contact
+
+A question, a town source that needs correcting, a town you would like covered, or a thank-you: write here.
+
+Your message is sent by e-mail to the person who runs this project and is not stored on any server. Cloudflare Turnstile checks that the form is sent by a person, not a bot. Messages are kept only as long as needed to reply and are never published without your permission. See the [privacy policy](https://nhzoninghelp.com/privacy). Problems with the code can also be reported on [GitHub](https://github.com/nhzoninghelp/new-hampshire-zoning-variance-navigator/issues).

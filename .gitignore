@@ -1,0 +1,30 @@
+# Private: briefs, specs, status, lessons, research notes, saved sources, privacy term list.
+# Never committed, published or linked from public files.
+private/
+notes/
+research/
+LESSONS.md
+RESEARCH.md
+SPEC.md
+STATUS.md
+
+# A user's case folders and local caches (documents stay on the user's machine)
+cases/
+*.sqlite
+*.sqlite-*
+*.db
+cache/
+
+# Tooling
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+dist/
+.env
+*.log
+.DS_Store
+
+# Secrets for hosting (never committed)
+tunnel.env
+*.env

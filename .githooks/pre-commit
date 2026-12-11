@@ -1,0 +1,8 @@
+#!/bin/sh
+# Refuse the commit if staged files hold private terms, local paths, personal e-mails or
+# file metadata, or if the identity or time zone is wrong (scripts/privacy_scan.py), or if the
+# website's generated files are out of date (scripts/build_site.py).
+python3 -I scripts/privacy_scan.py --staged || exit 1
+if git diff --cached --name-only | grep -q -e '^site/' -e '^PRIVACY.md$'; then
+  python3 scripts/build_site.py --check || exit 1
+fi

@@ -1,0 +1,51 @@
+{
+ "id": "bedford",
+ "name": "Bedford",
+ "county": "Hillsborough",
+ "last_verified": "2026-12-09",
+ "website": {
+  "url": "https://www.bedfordnh.gov",
+  "platform": "civicplus"
+ },
+ "zba_page": "https://www.bedfordnh.gov/225/Zoning-Board",
+ "meetings": {
+  "adapter": "civicplus_agendacenter",
+  "base": "https://www.bedfordnh.gov",
+  "category_id": 14,
+  "url": "https://www.bedfordnh.gov/AgendaCenter/Zoning-Board-14",
+  "years": [
+   2007,
+   null
+  ],
+  "min_delay_s": 10,
+  "coverage_note": "Agenda Center from 2007. Some meetings also have an action sheet in the Document Center."
+ },
+ "ordinance": {
+  "adapter": "ecode360",
+  "url": "https://ecode360.com/BE2952",
+  "note": "Zoning Ordinance on eCode360 (link only)."
+ },
+ "rules_of_procedure": {
+  "url": "https://www.bedfordnh.gov/DocumentCenter/View/681"
+ },
+ "forms": {
+  "variance": "https://www.bedfordnh.gov/DocumentCenter/View/680",
+  "variance_fact_sheet": "https://www.bedfordnh.gov/DocumentCenter/View/5904"
+ },
+ "property_cards": {
+  "adapter": "vision",
+  "url": "https://gis.vgsi.com/bedfordnh/"
+ },
+ "video": {
+  "platform": "cablecast",
+  "url": "https://reflect-vod-bedfordtv.cablecast.tv",
+  "automation": "link_only"
+ },
+ "sources": [
+  {
+   "what": "robots.txt",
+   "url": "https://www.bedfordnh.gov/robots.txt",
+   "checked": "2026-12-09"
+  }
+ ]
+}

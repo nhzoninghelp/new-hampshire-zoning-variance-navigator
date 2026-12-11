@@ -1,0 +1,11 @@
+# systemd user service: copy to ~/.config/systemd/user/ (see README.md).
+[Unit]
+Description=Nightly update of the NH Zoning Variance & ZBA Navigator connector (code and town records)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/apps/new-hampshire-zoning-variance-navigator/deploy/docker
+ExecStart=/bin/sh %h/apps/new-hampshire-zoning-variance-navigator/deploy/docker/update.sh
+TimeoutStartSec=4h

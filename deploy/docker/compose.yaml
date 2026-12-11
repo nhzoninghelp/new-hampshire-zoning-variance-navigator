@@ -1,0 +1,61 @@
+# Hosted connector behind the server's Cloudflare Tunnel. See README.md in this folder.
+# No port is published on the host. The connector reaches the internet only to read the towns'
+# public records; it refuses this machine's and the local network's addresses by itself.
+name: nh-zoning-navigator
+
+services:
+  connector:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile
+    image: nh-zoning-navigator:local
+    restart: unless-stopped
+    environment:
+      NHZBA_PUBLIC_HOST: mcp.nhzoninghelp.com
+      NHZBA_SITE_URL: https://nhzoninghelp.com
+      NHZBA_TRUST_CF: '1'
+      NHZBA_RATE_MINUTE: '30'
+      NHZBA_RATE_HOUR: '300'
+      NHZBA_RATE_GLOBAL_MINUTE: '120'
+      NHZBA_MAX_WAITING: '8'
+      NHZBA_FETCH_BUDGET: '6'
+    volumes:
+      - nhzba-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,noexec,nosuid,nodev
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    mem_limit: 768m
+    cpus: 1.0
+    pids_limit: 200
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        # The server answers only for its public name, so send that Host header.
+        - "import urllib.request as u,sys; r=u.urlopen(u.Request('http://127.0.0.1:8789/healthz',headers={'Host':'mcp.nhzoninghelp.com'}),timeout=4); sys.exit(0 if r.status==200 else 1)"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    logging:
+      driver: json-file
+      options: { max-size: 10m, max-file: '3' }
+    networks:
+      tunnel:
+        aliases: [nh-zoning-connector]
+      outbound: {}
+
+volumes:
+  nhzba-data: {}
+
+networks:
+  # Only the connector and the server's Cloudflare Tunnel container (cloudflared) are on this
+  # internal network, which has no route to the internet; cloudflared reaches the connector here as
+  # nh-zoning-connector:8789. Attach cloudflared to it in its own Compose file (an external network
+  # named nhzba-tunnel). Nothing else on the machine shares a network with the connector.
+  tunnel:
+    name: nhzba-tunnel
+    internal: true
+  outbound: {}
