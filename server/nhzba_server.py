@@ -132,8 +132,8 @@ TOOLS = [
          ["url", "page"]),
     tool("check_quotes", "Check quotes against the record",
          "Checks that each quote appears word for word on the cited page of a public town record "
-         "(an official https address) or in a New Hampshire statute held by get_nh_statute (its "
-         "official address). Returns found, not found (with the pages where the words do appear), or an "
+         "(an official https address) or in a New Hampshire statute the navigator holds (its "
+         "official gc.nh.gov address). Returns found, not found (with the pages where the words do appear), or an "
          "error for each quote. Matching ignores case, curly quotes, spacing and line-end hyphens only. "
          "Use it before a draft relies on a quote; the user's own files are checked by reading them.",
          {"quotes": {"type": "array", "description": "Up to 40 quotes to check.",
